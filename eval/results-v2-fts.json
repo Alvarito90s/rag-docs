@@ -1,0 +1,411 @@
+{
+  "date": "2026-11-23 21:56",
+  "llm_model": "Qwen3.6-35B-A3B-6bit",
+  "embedding_model": "Qwen3-Embedding-0.6B-4bit-DWQ",
+  "variants": [
+    "sin_rerank"
+  ],
+  "retrieval": [
+    {
+      "chunk_size": 500,
+      "mode": "hybrid",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_5": 0.9,
+      "mrr": 0.7382879818594105,
+      "misses": [
+        "p02",
+        "p08",
+        "i04",
+        "i07",
+        "i08",
+        "i09",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.8,
+          "mrr": 0.5592857142857143
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8666666666666666
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.82
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.5,
+          "mrr": 0.2553968253968254
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.7666666666666667
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "bm25",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.6857142857142857,
+      "hit_at_5": 0.8571428571428571,
+      "mrr": 0.7517233560090703,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i04",
+        "i08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.4,
+          "mrr": 0.3753968253968254
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8833333333333334
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9099999999999999
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.7,
+          "mrr": 0.2733333333333333
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8699999999999999
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "hybrid",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.8428571428571429,
+      "mrr": 0.7388775510204081,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "p09",
+        "i02",
+        "i03",
+        "i04",
+        "i05",
+        "i07",
+        "i08",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.6,
+          "mrr": 0.5366666666666666
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.82
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.3,
+          "mrr": 0.18214285714285713
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "bm25",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.6857142857142857,
+      "hit_at_5": 0.8142857142857143,
+      "mrr": 0.7446825396825397,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i03",
+        "i04",
+        "i08",
+        "i09",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.2,
+          "hit_at_5": 0.4,
+          "mrr": 0.29333333333333333
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9125
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.4,
+          "mrr": 0.2569444444444444
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "hybrid",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.8571428571428571,
+      "mrr": 0.7411224489795918,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "p09",
+        "i02",
+        "i03",
+        "i04",
+        "i07",
+        "i08",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.6,
+          "mrr": 0.5466666666666666
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.82
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.4,
+          "mrr": 0.18785714285714286
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "bm25",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.7,
+      "hit_at_5": 0.8285714285714286,
+      "mrr": 0.7525396825396825,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i03",
+        "i04",
+        "i08",
+        "i09"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.2,
+          "hit_at_5": 0.4,
+          "mrr": 0.29444444444444445
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9125
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.2,
+          "hit_at_5": 0.5,
+          "mrr": 0.3158333333333333
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.9199999999999999
+        }
+      },
+      "variant": "sin_rerank"
+    }
+  ],
+  "generation": null,
+  "generations": {}
+}

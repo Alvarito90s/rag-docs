@@ -10,6 +10,9 @@ from starlette.responses import Response
 from docuchat.api.app import ServicesDep
 from docuchat.api.jobs import JobRunningError, job_to_dict
 from docuchat.api.routes_api import documents as list_documents
+from docuchat.api.routes_api import file_url, indexed_url
+from docuchat.api.uploads import accept_attribute
+from docuchat.index.vector_store import VectorStore
 from docuchat.ingest.scanner import is_supported
 
 router = APIRouter()
@@ -26,6 +29,8 @@ def index(request: Request, services: ServicesDep) -> HTMLResponse:
         {
             "chunks": services.searcher.size(),
             "llm_model": services.settings.llm_model,
+            "documents": [str(d["source"]) for d in list_documents(services)],
+            "conversation_enabled": services.settings.conversation_enabled,
         },
     )
 
@@ -52,19 +57,40 @@ def get_file(source: str, services: ServicesDep) -> FileResponse:
     return FileResponse(path)
 
 
+@router.get("/indexed/{source:path}", response_class=HTMLResponse)
+def indexed_page(request: Request, source: str, services: ServicesDep) -> HTMLResponse:
+    """Texto indexado de un documento (fragmentos con su contexto); 404 si no está."""
+    settings = services.settings
+    store = VectorStore(settings.chroma_dir, settings.chroma_collection, settings.embedding_model)
+    chunks = store.chunks_for_source(source)
+    if not chunks:
+        raise HTTPException(status_code=404, detail="Documento no indexado")
+    return TEMPLATES.TemplateResponse(
+        request,
+        "indexed.html",
+        {"source": source, "chunks": chunks, "url": file_url(source)},
+    )
+
+
 @router.get("/documents", response_class=HTMLResponse)
 def documents_page(request: Request, services: ServicesDep) -> HTMLResponse:
     """Página con la lista de documentos indexados y botones de ingesta."""
     last = services.jobs.latest()
     job = job_to_dict(last) if last is not None else None
+    upload, services.last_upload = services.last_upload, None
     return TEMPLATES.TemplateResponse(
         request,
         "documents.html",
         {
-            "documents": list_documents(services),
+            "documents": [
+                {**d, "indexed_url": indexed_url(str(d["source"]))}
+                for d in list_documents(services)
+            ],
             "job": job,
             "message": None,
             "documents_dir": str(services.settings.documents_dir),
+            "accept": accept_attribute(),
+            "upload": upload,
         },
     )
 

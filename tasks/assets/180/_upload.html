@@ -1,0 +1,7 @@
+<div id="upload-result">
+{% if saved %}<p class="ok">Subidos: {{ saved | join(", ") }}.</p>{% endif %}
+{% for s in skipped %}<p class="error">{{ s.name or "(sin nombre)" }}: {{ s.reason }}.</p>
+{% endfor %}
+{% if message %}<p class="warning">{{ message }}.</p>{% endif %}
+{% if job %}<div hx-get="/ui/ingest/{{ job.id }}" hx-trigger="load" hx-target="#job" hx-swap="outerHTML"></div>{% endif %}
+</div>

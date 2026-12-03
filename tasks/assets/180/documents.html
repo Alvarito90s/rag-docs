@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Documentos · DocuChat Local{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='vendor/htmx.min.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1>Documentos indexados</h1>
+<p class="meta">Carpeta: {{ documents_dir }}</p>
+<div class="actions">
+  <button hx-post="/ui/ingest" hx-target="#job" hx-swap="outerHTML">Actualizar índice</button>
+  <button hx-post="/ui/ingest?reset=true" hx-target="#job" hx-swap="outerHTML"
+          hx-confirm="¿Borrar el índice y reconstruirlo desde cero?">Reconstruir desde cero</button>
+</div>
+<form class="upload" hx-post="/ui/upload" hx-encoding="multipart/form-data"
+      hx-target="#upload-result" hx-swap="outerHTML">
+  <label for="upload-files">Añadir documentos</label>
+  <input id="upload-files" type="file" name="files" multiple required accept="{{ accept }}">
+  <label class="check"><input type="checkbox" name="overwrite" value="true"> Sustituir si ya existen</label>
+  <button type="submit">Subir e indexar</button>
+</form>
+{% if upload %}{% with saved=upload.saved, skipped=upload.skipped, message=upload.message, job=none %}{% include "_upload.html" %}{% endwith %}
+{% else %}<div id="upload-result"></div>{% endif %}
+{% include "_job.html" %}
+{% if documents %}
+<table>
+  <thead><tr><th>Documento</th><th>Fragmentos</th><th>Indexado</th><th></th></tr></thead>
+  <tbody>
+  {% for d in documents %}
+    <tr>
+      <td><a href="{{ d.url }}" target="_blank">{{ d.source }}</a></td>
+      <td>{{ d.chunks }}</td>
+      <td>{{ d.indexed_at }}</td>
+      <td>{% if d.chunks %}<a href="{{ d.indexed_url }}">Texto indexado</a>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No hay documentos indexados.</p>
+{% endif %}
+{% endblock %}

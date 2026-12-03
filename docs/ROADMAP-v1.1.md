@@ -142,7 +142,13 @@ Objetivo: reordenar los candidatos de RRF con un cross-encoder. Los datos actual
   - Si el reranker falla, se vuelve al orden RRF con un aviso en el log.
   - Variante de evaluación `rerank`.
 
-- [ ] **H3 · Decisión sobre el reranker (humano)**
+- [x] **H3 · Decisión sobre el reranker (humano)**
+  - Medido el 2026-11-23 (`eval/results-v2-rerank.md`, 1 pasada + juez; la generación es determinista desde H1):
+    - Hit@1 híbrido (chunk 800): 0.643 → **0.814** (+0.171); Hit@5 0.857 → 0.957; MRR 0.738 → 0.871. Implícitas 0.000 → 0.300; numéricas y literales 1.000.
+    - Generación: palabras clave 0.857 → 0.943, citas 0.952 → 1.000, falsos rechazos 9 → 4, fidelidad 0.951 → 0.955.
+    - Tiempo total medio 0.82 s → **1.30 s (+0.48 s)**: no cumple el criterio de < 0.3 s con 20 candidatos.
+    - Por número de candidatos (solo búsqueda, híbrido, chunk 800): sin rerank 0.018 s y Hit@1 0.643; 10 candidatos +0.23 s y **0.771**; 20 candidatos +0.44 s y 0.814.
+    - **Decisión del humano (2026-11-23): activo por defecto con 10 candidatos.** Cumple los dos criterios. Se aplica con la spec 093 (`tasks/093-rerank-por-defecto.md`), que también impide que los tests llamen al reranker real (se midieron 3488 llamadas) y añade la variante `sin_rerank`. Anotado en `AGENTS.md`.
   - Ejecuta la evaluación con `--variants base,rerank` y compara con la línea base.
   - Se enciende por defecto si Hit@1 híbrido mejora al menos 0.03 **y** el tiempo total medio sube menos de 0.3 s.
   - Prueba también `docuchat ask` y la web con rerank activo.
@@ -154,7 +160,7 @@ Objetivo: reordenar los candidatos de RRF con un cross-encoder. Los datos actual
 
 Objetivo: quitar la limitación del README de que el índice BM25 vive en memoria y se reconstruye al arrancar. FTS5 viene con la `sqlite3` de la biblioteca estándar; está comprobado en el entorno (SQLite 3.53.1 con FTS5).
 
-- [ ] **100 · `FtsIndex`**
+- [x] **100 · `FtsIndex`** — spec escrita: `tasks/100-fts-index.md`.
   - Nuevo `src/docuchat/index/fts.py` con `FtsIndex(db_path)` y los métodos `add(chunks)`, `delete_source(source)`, `search(query, k) -> list[tuple[str, float]]`, `count()`, `sources()`, `clear()`.
   - Mover `tokenize()` aquí desde `bm25.py`; `bm25.py` la reimporta hasta la spec 103.
   - El texto se guarda **ya tokenizado** con `tokenize()` y unido por espacios, para que los tokens sean idénticos a los de ahora. La tabla usa `tokenize = "unicode61 tokenchars '_'"`, porque `\w` incluye el guion bajo.
@@ -162,22 +168,42 @@ Objetivo: quitar la limitación del README de que el índice BM25 vive en memori
   - Una conexión por operación, porque la API indexa en un hilo y busca en otro.
   - `Settings.fts_path = data_dir / "fts.sqlite3"`.
 
-- [ ] **101 · `VectorStore.get_chunks(ids)`**
+- [x] **101 · `VectorStore.get_chunks(ids)`** — spec escrita: `tasks/101-get-chunks.md`.
   - Recupera chunks por id con `collection.get(ids=..., include=["documents", "metadatas"])`, en el orden pedido. Los ids que falten se ignoran.
   - El buscador lo necesita para dejar de cargar todos los chunks en memoria.
 
-- [ ] **102 · El indexador escribe en FTS**
+- [x] **102 · El indexador escribe en FTS** — spec escrita: `tasks/102-indexador-fts.md`.
   - `Indexer` escribe y borra en FTS a la vez que en Chroma. `reset_index` también vacía FTS.
   - **Migración sin volver a calcular embeddings:** si un documento está en Chroma pero no en FTS (un índice de la v1.0.1), se rellena FTS con los chunks de Chroma.
   - Reparación al estilo de 026-b: un documento solo cuenta como "sin cambios" si está en el registro, en Chroma **y** en FTS.
 
-- [ ] **103 · El buscador usa FTS y se retira `rank-bm25`**
+- [x] **103 · El buscador usa FTS y se retira `rank-bm25`** — spec escrita: `tasks/103-buscador-fts.md` (autoriza 9 cambios de valores esperados, calculados con FTS5).
   - `Searcher` busca en `FtsIndex` y desaparece la caché de `all_chunks`.
   - Borrar `index/bm25.py` y `tests/index/test_bm25.py`. Los casos de tokenización pasan a `tests/index/test_fts.py`.
   - `uv remove rank-bm25`.
   - El humano actualiza el Stack de `AGENTS.md`.
 
-- [ ] **H4 · Sin regresión (humano)**
+- [x] **H4 · Sin regresión (humano)** — hecha el 2026-11-23 por el cerebro. **Aprobada, con una salvedad explicada.**
+  - Evaluación sin rerank (`--variants sin_rerank --skip-llm`, embeddings reales): `eval/results-v1-fts.md` y `eval/results-v2-fts.md`, frente a `eval/results.md` (v1.0.1) y `eval/results-v2-baseline.md`.
+    - v1 `bm25`: Hit@1 0.844 → 0.875 (500 y 800), 0.875 = (1200). MRR +0.028 / +0.011 / −0.001. Con chunk 500, Hit@5 pasa a 0.969 (q03 queda sexta).
+    - v1 `hybrid`: 0.844 = (500), **0.906 → 0.875 (800)**, 0.906 = (1200). MRR 0.953 → 0.938 con chunk 800.
+    - v2 `hybrid`: 0.643 → 0.629 (500), 0.643 = (800 y 1200). MRR dentro de ±0.01.
+    - v2 `bm25`: 0.686 = (500), 0.700 → 0.686 (800), 0.700 = (1200).
+  - **Salvedad:** el −0.031 de v1 `hybrid` 800 es **una sola pregunta (q03)**, porque con 32 preguntas cada una vale 0.031. Antes ganaba el primer puesto por un margen ínfimo de RRF: 0.03178 frente a 0.03175 del chunk de vacaciones. Ni `rank-bm25` ni FTS5 encuentran bien esa página (posición 5 antes, 6 ahora) y el empate se resuelve al revés. Con el rerank activo (configuración por defecto), q03 vuelve a la posición 1.
+  - Configuración real por defecto (FTS5 + rerank con 10 candidatos), `hybrid` con chunk 800: v1 **0.969** (v1.0.1: 0.906), v2 **0.771** (igual que en H3 con `rank-bm25`).
+  - Migración: copia del índice real de la v1.0.1 (26 chunks, sin `fts.sqlite3`). Al arrancar la app, FTS se rellena con 26 chunks y las mismas fuentes; la búsqueda `bm25` de "E-17" acierta. Una ingesta posterior da 7 documentos sin cambios y **0 llamadas al embedder**.
+  - Primera búsqueda (índice sintético; antes = commit `770d7d0` con `rank-bm25`):
+
+    | Chunks | Antes: 1.ª / 2.ª | FTS5: 1.ª / 2.ª | Migración (una vez) |
+    | ---: | --- | --- | ---: |
+    | 2 000 | 0.115 s / 0.001 s | 0.003 s / 0.002 s | 0.12 s |
+    | 20 000 | 1.15 s / 0.02 s | 0.011 s / 0.010 s | 1.3 s |
+  - Coste residual: `sync_fts` se ejecuta en cada `build_searcher` (al arrancar y tras cada ingesta) y, sin nada que rellenar, tarda 0.20 s con 20 000 chunks, porque `store.sources()` lee todos los metadatos de Chroma. Aceptable; se puede optimizar más adelante si hace falta.
+  - Adelanto medido por el cerebro al escribir la 103 (modo `bm25`, embedder falso, mismo índice):
+    - v1: Hit@1 0.844 → 0.875 (500 y 800), 0.875 = (1200); MRR +0.028 / +0.011 / −0.002. Con chunk 500, Hit@5 baja a 0.969 (q03 sale del top 5).
+    - v2: Hit@1 0.686 = (500), 0.700 → 0.686 (800), 0.700 = (1200); MRR dentro de ±0.01.
+    - Las diferencias quedan dentro de ±0.03, salvo la mejora de +0.031 en v1 con chunk 500. Falta medir `hybrid` con embeddings reales, la migración y el tiempo de la primera búsqueda.
+  - Desde la 093 el rerank está activo por defecto: para comparar con la línea base de H1, ejecuta la evaluación con `--variants sin_rerank`.
   - Evaluación v1 y v2 en modo `bm25` y `hybrid`: diferencia de Hit@1 y MRR de ±0.03 como máximo respecto a la línea base. Las puntuaciones de FTS5 no son idénticas a las de `rank-bm25`.
   - Arranca la app con el índice de la v1.0.1 y comprueba que la migración rellena FTS sin recalcular embeddings.
   - Mide el tiempo de la primera búsqueda antes y después.
@@ -188,13 +214,13 @@ Objetivo: quitar la limitación del README de que el índice BM25 vive en memori
 
 Objetivo: anteponer a cada chunk una o dos frases, generadas por el LLM al indexar, que lo sitúen en su documento. Ataca casos como q17, en los que el chunk no dice de qué producto habla.
 
-- [ ] **110 · Campo `context` en los chunks**
+- [x] **110 · Campo `context` en los chunks** — spec escrita: `tasks/110-campo-context.md`. El reranker también recibe `index_text`.
   - `Chunk.context: str = ""`. `VectorStore` lo guarda en los metadatos y `chunk_from_record` lo recupera.
   - Nueva función pura `index_text(chunk) -> str`: devuelve `context + "\n\n" + text`, o solo `text` si `context` está vacío. Es lo que se usa para el embedding y para FTS.
   - El texto que ve el LLM y el usuario sigue siendo `text`.
   - Test: con `context` vacío, los textos indexados son idénticos a los de ahora.
 
-- [ ] **111 · Contextualizador con caché**
+- [x] **111 · Contextualizador con caché** — spec escrita: `tasks/111-contextualizador.md`. **Cambio:** la ventana es el principio del documento (`contextual_head_chars=1500`) más la página (`contextual_window_chars=3000`). Con solo la página, el contexto no puede situar las páginas trampa, que no nombran el modelo. `context_for(doc, chunk)`.
   - Nuevo `src/docuchat/index/contextualizer.py`:
     - `Contextualizer.context_for(source, heading, page_text, chunk_text) -> str`.
     - Usa `ChatModel.complete` con temperatura 0 y sin razonamiento.
@@ -206,19 +232,105 @@ Objetivo: anteponer a cada chunk una o dos frases, generadas por el LLM al index
   - `config.py`: `contextual_enabled: bool = False`, `contextual_model` (por defecto `llm_model`), `contextual_window_chars: int = 4000`, `contextual_max_chars: int = 300`.
   - Tests con un `ChatModel` falso: acierto de caché sin llamada, recorte de la salida, error del LLM → contexto vacío y aviso en el log (la ingesta no se rompe).
 
-- [ ] **112 · Contexto en el indexador y en la evaluación**
+- [x] **112 · Contexto en el indexador y en la evaluación** — spec escrita: `tasks/112-indexador-contextual.md`. Variantes `contextual` y `contextual_sin_rerank` (el rerank ya está activo por defecto). El progreso por chunk queda para después de H5.
   - Con `contextual_enabled`, `Indexer` rellena `context` antes de calcular los embeddings. El progreso informa por chunk, porque ahora la ingesta tarda bastante más.
   - Eval: variantes `"contextual"` y `"rerank+contextual"`.
 
 - [ ] **H5 · Decisión sobre el retrieval contextual (humano)**
-  - Ejecuta la evaluación con `--variants base,rerank,contextual,rerank+contextual`.
+  - Ejecuta la evaluación con `--variants sin_rerank,base,contextual_sin_rerank,contextual` (`base` ya lleva rerank).
   - Mide el tiempo de ingesta de `samples_v2` con y sin contexto.
   - Lee 20 contextos generados al azar: ¿sitúan el chunk o se inventan cosas?
   - Se enciende por defecto solo si mejora Hit@1 en `implicita` y `distractor` sin empeorar el resto.
+  - Adelanto del prototipo del cerebro (2026-11-23; mismo prompt y ventana que la 111; chunk 800; eval v2; rerank con 10 candidatos):
+    - Ingesta de `samples_v2`: 73 contextos en 64 s (0.87 s por chunk, sin razonamiento). Las páginas trampa quedan situadas («manual del hervidor Termia K1, sección de uso diario»).
+    - Híbrido con rerank: Hit@1 0.771 → **0.900**; Hit@5 0.914 → 0.971; MRR 0.827 → 0.932.
+    - Híbrido sin rerank: 0.643 → 0.729.
+    - Por categoría (híbrido con rerank): implícitas 0.2 → **1.0**, paráfrasis 0.4 → 0.6, profundas 0.9 → 1.0, **distractor 0.9 → 0.8, tabla 1.0 → 0.9**.
+    - Ojo con el criterio: `distractor` **empeora** 0.1 y `tabla` también. Hay que mirar qué preguntas son antes de decidir.
+    - Pregunta a pregunta en Hit@1: **12 mejoran y 3 empeoran**.
+      - Mejoran 8 implícitas (i02–i05 e i07–i10), p07, p08, f02 y d10.
+      - Empeoran:
+        - **d02**: el E3 del K2 sale de la página 4 del K1, el producto equivocado;
+        - **d09**: «desde 2026» sale del contrato original y no de la adenda;
+        - **t09**: la página contigua del catálogo.
+      - Las dos de `distractor` son justo el riesgo de este enfoque: el contexto se parece entre documentos hermanos. Revisa sus contextos en H5.
+  - **Medido en H5 (2026-11-23, `eval/results-v2-contextual.md`, 1 pasada con juez; ingesta medida aparte):**
+    - Híbrido, chunk 800, Hit@1:
+
+      | Variante | Hit@1 |
+      | --- | ---: |
+      | `sin_rerank` | 0.643 |
+      | `contextual_sin_rerank` | 0.714 |
+      | `base` (rerank) | 0.771 |
+      | **`contextual`** | **0.914** |
+
+      Con `contextual`, Hit@5 0.971 y MRR 0.939.
+    - Por categoría, de `base` a `contextual`:
+      - mejoran implícitas (0.2 → **1.0**), paráfrasis (0.4 → 0.7) y profundas (0.9 → 1.0);
+      - empeoran **distractor (0.9 → 0.8)** y **tabla (1.0 → 0.9)**;
+      - literal y numérica siguen en 1.0.
+    - Generación, de `base` a `contextual`:
+      - palabras clave 0.914 → 0.971;
+      - falsos rechazos 6 → 2;
+      - citas 1.000 en las dos;
+      - fidelidad 0.953 → 0.941, dentro del ruido del juez.
+      - Tiempo de respuesta: sin diferencia que se pueda atribuir al contexto.
+    - Ingesta de `samples_v2` (73 chunks):
+      - sin contexto, 2.6 s;
+      - **con contexto y caché fría, 99 s** (1.3 s por chunk);
+      - con caché caliente, 2.3 s.
+    - Revisión de 20 contextos al azar: los 20 sitúan bien el chunk (documento, producto, sección). Las fechas que citan (10/12/2025, 01/02/2025, 14/01/2025) están literalmente en los documentos: no hay datos inventados.
+    - **Criterio de la puerta: no se cumple al pie de la letra**, porque `distractor` y `tabla` empeoran 0.1 (una pregunta cada una). Decide el humano.
+  - **Alternativas más baratas (cerebro, 2026-11-23, a petición del humano: «que tarde una cantidad proporcional a la calidad que se gana»).** Híbrido con rerank (10 candidatos), chunk 800, 70 preguntas v2 con respuesta:
+
+    | Variante | Llamadas al LLM | Ingesta de `samples_v2` | Hit@1 | Hit@5 | MRR | Implícitas | Distractor | Mejoran | Empeoran |
+    | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+    | Sin contexto | 0 | 2.6 s | 0.771 | 0.914 | 0.827 | 0.2 | 0.9 | — | — |
+    | **Metadatos**: «Documento «fuente». Primera frase.» | **0** | **2.6 s** | **0.929** | **0.971** | **0.946** | **1.0** | **1.0** | **13** | **2** |
+    | Una llamada por documento | 15 | ≈ 10 s | 0.886 | 0.957 | 0.918 | 0.9 | 0.9 | 11 | 3 |
+    | Una llamada por chunk (111–112) | 73 | ≈ 95–100 s | 0.900–0.914 | 0.971 | 0.932–0.939 | 1.0 | 0.8 | 12–13 | 3 |
+
+    - El rango de la variante por chunk viene de 3 generaciones de contextos: el prototipo, H5 y una tercera con 4 peticiones en paralelo. oMLX casi no paraleliza: 90 s con 4 hilos frente a 99 s con uno.
+    - **Repeticiones:** 3 pasadas de búsqueda sobre cada índice dan el mismo top-1 en las 70 preguntas. La búsqueda es determinista; el ruido entre pasadas está en la generación de contextos, no en la búsqueda.
+      La spec 086 repite la generación de respuestas, no la búsqueda. Por eso las regresiones se confirmaron repitiendo la búsqueda.
+    - **Las regresiones son reales, no ruido:** se repiten en las 3 generaciones de contextos por chunk.
+      - **d02** (E3 del K2 → página 4 del K1): el contexto del K1 dice «detalla los códigos de error E1, E2 y E3» y el del K2 solo «sección de códigos de error». El contexto no confunde el producto: gana por coincidencia léxica con «E3».
+      - **d09** («desde 2026» → contrato de 2025): el contexto del contrato lleva «sección de Precio» y el de la adenda no.
+      - **t09**: la página contigua del catálogo.
+    - **Regresiones de la variante de metadatos**, que son otras:
+      - **l09**: la primera frase de la adenda es «Adenda al contrato de mantenimiento informático» y gana al contrato.
+      - **n09**: la facturación sale de otra página del mismo informe (p10 en lugar de p2).
+
+      Las dos son deterministas. Ninguna está en `distractor` ni en `tabla`, que quedan en 1.0.
+    - **Eval v1** (`samples/`, 32 preguntas, híbrido con rerank): con metadatos, Hit@1 pasa de 0.969 a **1.000**.
+    - La variante por documento es más cara y peor que la de metadatos: no se implementa.
+  - **Decisión (el humano fijó el criterio de antemano: Hit@1 ≥ 0.88 e implícitas ≥ 0.8 con metadatos, sin nuevas regresiones → activo por defecto):** se cumple con 0.929 e implícitas 1.0.
+    - Hay 2 regresiones frente a las 3 de las variantes con LLM, y ninguna en distractor ni en tabla.
+    - **El contexto de metadatos va activo por defecto** (spec 113).
+    - El contexto con LLM por chunk queda como opción (`DOCUCHAT_CONTEXTUAL_ENABLED=true`) y, si se activa, sustituye al de metadatos.
+
+- [x] **113 · Contexto de metadatos por defecto** — spec escrita: `tasks/113-contexto-metadatos.md`.
+
+- [x] **113-b · Tests de la 113 tal como los pide la spec** — spec escrita: `tasks/113-b-tests-meta.md`. La entrega de la 113 había debilitado los tests 6 y 8.
+
+- [x] **H8 · Cifras finales de la v1.1 (cerebro, 2026-11-24, con el código real de la 113)**
+  - **v1** (`tasks/assets/130/eval/results.md`):
+    - recuperación: Hit@1 1.000 en híbrido con los tres tamaños de chunk (0.906 en la v1.0.1);
+    - generación: palabras clave 0.938, citas 0.968, 1 falso rechazo y 0.75 s de primer token.
+  - **Regresión de generación v1, causada por el contexto de metadatos.** Variantes `sin_rerank`, `sin_contexto` y `base`, 2 pasadas cada una, sin preguntas inestables:
+    - `sin_contexto` (rerank sin contexto): 1.000 y 0 falsos rechazos;
+    - `base` (rerank con metadatos): 0.938 y 1 falso rechazo.
+
+    Fallan q09 y q17. En las dos, la página esperada sigue en el top 5 (la de q17, primera). El contexto solo cambia el orden de los demás fragmentos o el quinto, y el LLM responde distinto ante dos preguntas ambiguas. En la v2 el contexto quita 4 falsos rechazos (6 → 2), así que se mantiene, y el README lo cuenta.
+  - **v2** (`tasks/assets/130/eval/results-v2.md`, con juez): `sin_contexto` 0.771, `base` **0.929**, `contextual` 0.914. Iguales a las del prototipo.
+    Sus tiempos se midieron con la v1 corriendo a la vez y no valen como latencia; el README lo avisa.
+  - Assets de la 130 completos. Ensayo en una copia del repo: los 9 tests de `test_readme.py` pasan con los cambios autorizados.
 
 ---
 
-## Fase 12 · OCR opcional
+## Fase 12 · OCR opcional — DESCARTADA (decisión del humano, 2026-11-23)
+
+> No entra en la v1.1. El README conserva la limitación «No hay OCR». Se deja el plan por si se retoma en otra versión.
 
 Objetivo: indexar PDF escaneados. Quita la limitación del README de que no hay OCR.
 
@@ -272,7 +384,7 @@ Objetivo: indexar PDF escaneados. Quita la limitación del README de que no hay 
 - [ ] **130 · v1.1.0**
   - El cerebro escribe los assets de `README.md` y `README.en.md`:
     - Resultados de la evaluación v2 por variante y por categoría.
-    - Las nuevas variables `DOCUCHAT_RERANK_*`, `DOCUCHAT_CONTEXTUAL_*` y `DOCUCHAT_OCR_*`.
+    - Las nuevas variables `DOCUCHAT_RERANK_*` y `DOCUCHAT_CONTEXTUAL_*` (sin OCR: la fase 12 se descartó).
     - Limitaciones actualizadas.
   - `CHANGELOG.md` con la sección 1.1.0. Versión en `pyproject.toml` y `__init__.py`.
   - `eval/results.md` regenerado con la configuración por defecto final.
@@ -301,5 +413,5 @@ Unas 21 specs (más las `-b` que salgan) y 7 puertas humanas. Cadenas sugeridas 
 - 090–092 (specs escritas; antes, puerta H2)
 - 100–103
 - 110–112
-- 120–121
+- ~~120–121~~ (fase 12 descartada)
 - 130

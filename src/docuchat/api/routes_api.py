@@ -12,6 +12,9 @@ from pydantic import BaseModel, Field
 from docuchat.api.app import ServicesDep
 from docuchat.api.jobs import JobRunningError, job_to_dict
 from docuchat.generation.answer import Answer, build_answerer
+from docuchat.generation.citations import Source
+from docuchat.generation.condense import Turn
+from docuchat.generation.conversations import StoredTurn
 from docuchat.index.embeddings import EmbeddingError
 from docuchat.models import SearchResult
 from docuchat.retrieval.searcher import SearchMode
@@ -29,11 +32,40 @@ def file_url(source: str, page: int | None = None) -> str:
     return result
 
 
+def indexed_url(source: str) -> str:
+    """'/indexed/<source codificado>': página con el texto indexado del documento."""
+    return "/indexed/" + quote(source)
+
+
+class TurnIn(BaseModel):
+    """Un turno anterior de la conversación."""
+
+    question: str
+    answer: str
+
+
 class AskRequest(BaseModel):
     """Cuerpo de POST /api/ask."""
 
     question: str = Field(min_length=1)
     top_k: int | None = Field(default=None, gt=0)
+    pinned: list[str] = Field(default_factory=list, max_length=10)  # documentos anclados
+    history: list[TurnIn] = Field(default_factory=list, max_length=20)  # spec 160
+    conversation_id: str | None = Field(default=None, max_length=64)  # spec 161
+
+
+def source_to_dict(source: Source, result: SearchResult) -> dict[str, object]:
+    """Fuente citada con el fragmento exacto del bloque [n] (panel de evidencia)."""
+    return {
+        "number": source.number,
+        "source": source.source,
+        "page": source.page,
+        "url": file_url(source.source, source.page),
+        "text": result.chunk.text,
+        "context": result.chunk.context,
+        "heading": result.chunk.heading,
+        "rerank_score": result.rerank_score,
+    }
 
 
 def answer_to_dict(answer: Answer) -> dict[str, object]:
@@ -42,21 +74,17 @@ def answer_to_dict(answer: Answer) -> dict[str, object]:
         "text": answer.text,
         "no_answer": answer.no_answer,
         "sources": [
-            {
-                "number": source.number,
-                "source": source.source,
-                "page": source.page,
-                "url": file_url(source.source, source.page),
-            }
-            for source in answer.sources
+            source_to_dict(source, answer.context[source.number - 1]) for source in answer.sources
         ],
         "invalid_citations": answer.invalid_citations,
+        "notes": answer.notes,
+        "query": answer.query,
     }
 
 
 @router.post("/ask", response_class=EventSourceResponse)
 def ask(body: AskRequest, services: ServicesDep) -> Iterator[ServerSentEvent]:
-    """Streaming SSE: eventos 'token', 'done' o 'error'."""
+    """Streaming SSE: 'query' (si se reescribe), 'token', 'done' o 'error'."""
     answerer = (
         services.answerer
         if body.top_k is None
@@ -69,13 +97,22 @@ def ask(body: AskRequest, services: ServicesDep) -> Iterator[ServerSentEvent]:
     )
 
     try:
-        context = answerer.retrieve(body.question)
+        history = [Turn(t.question, t.answer) for t in body.history]
+        query = answerer.standalone(body.question, history)
+        if query != body.question:
+            yield ServerSentEvent(event="query", data={"text": query})
+        context, notes = answerer.retrieve_pinned(query, body.pinned)
         trozos: list[str] = []
-        for trozo in answerer.stream(body.question, context):
+        for trozo in answerer.stream(query, context):
             trozos.append(trozo)
             yield ServerSentEvent(event="token", data={"text": trozo})
-        answer = answerer.finalize(body.question, "".join(trozos), context)
-        yield ServerSentEvent(event="done", data=answer_to_dict(answer))
+        answer = answerer.finalize(body.question, "".join(trozos), context, notes, query=query)
+        conversation_id = body.conversation_id
+        if services.conversations is not None and not answer.no_answer:
+            turn = StoredTurn(body.question, answer.text, answer.query)
+            conversation_id = services.conversations.append(conversation_id, turn)
+        data = answer_to_dict(answer) | {"conversation_id": conversation_id}
+        yield ServerSentEvent(event="done", data=data)
     except (OpenAIError, EmbeddingError) as e:
         yield ServerSentEvent(
             event="error",

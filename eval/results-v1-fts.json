@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-23 21:56",
+  "llm_model": "Qwen3.6-35B-A3B-6bit",
+  "embedding_model": "Qwen3-Embedding-0.6B-4bit-DWQ",
+  "variants": [
+    "sin_rerank"
+  ],
+  "retrieval": [
+    {
+      "chunk_size": 500,
+      "mode": "hybrid",
+      "chunks": 45,
+      "questions": 32,
+      "hit_at_1": 0.84375,
+      "hit_at_5": 1.0,
+      "mrr": 0.9166666666666666,
+      "misses": [],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.84375,
+          "hit_at_5": 1.0,
+          "mrr": 0.9166666666666666
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "bm25",
+      "chunks": 45,
+      "questions": 32,
+      "hit_at_1": 0.875,
+      "hit_at_5": 0.96875,
+      "mrr": 0.9263392857142857,
+      "misses": [
+        "q03"
+      ],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.96875,
+          "mrr": 0.9263392857142857
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "hybrid",
+      "chunks": 26,
+      "questions": 32,
+      "hit_at_1": 0.875,
+      "hit_at_5": 1.0,
+      "mrr": 0.9375,
+      "misses": [],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr": 0.9375
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "bm25",
+      "chunks": 26,
+      "questions": 32,
+      "hit_at_1": 0.875,
+      "hit_at_5": 1.0,
+      "mrr": 0.9203125,
+      "misses": [],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr": 0.9203125
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "hybrid",
+      "chunks": 23,
+      "questions": 32,
+      "hit_at_1": 0.90625,
+      "hit_at_5": 1.0,
+      "mrr": 0.953125,
+      "misses": [],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.90625,
+          "hit_at_5": 1.0,
+          "mrr": 0.953125
+        }
+      },
+      "variant": "sin_rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "bm25",
+      "chunks": 23,
+      "questions": 32,
+      "hit_at_1": 0.875,
+      "hit_at_5": 1.0,
+      "mrr": 0.9229166666666667,
+      "misses": [],
+      "by_category": {
+        "general": {
+          "questions": 32,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr": 0.9229166666666667
+        }
+      },
+      "variant": "sin_rerank"
+    }
+  ],
+  "generation": null,
+  "generations": {}
+}

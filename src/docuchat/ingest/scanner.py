@@ -6,7 +6,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from docuchat.ingest.docx_loader import load_docx
+from docuchat.ingest.eml_loader import load_eml
 from docuchat.ingest.pdf_loader import load_pdf
+from docuchat.ingest.pptx_loader import load_pptx
+from docuchat.ingest.table_loader import load_csv, load_xlsx
 from docuchat.ingest.text_loader import load_markdown, load_txt
 from docuchat.models import DocType, Document, Page
 
@@ -17,6 +20,10 @@ LOADERS: dict[str, tuple[DocType, Loader]] = {
     ".docx": (DocType.DOCX, load_docx),
     ".md": (DocType.MD, load_markdown),
     ".txt": (DocType.TXT, load_txt),
+    ".pptx": (DocType.PPTX, load_pptx),
+    ".xlsx": (DocType.XLSX, load_xlsx),
+    ".csv": (DocType.CSV, load_csv),
+    ".eml": (DocType.EML, load_eml),
 }
 
 

@@ -10,11 +10,9 @@ PROJECT = Path(__file__).resolve().parents[2]
 ASSETS_056 = PROJECT / "tasks" / "assets" / "056"
 ASSETS_057 = PROJECT / "tasks" / "assets" / "057"
 
+# app.js, style.css e index.html se comprueban contra tasks/assets/140/ (spec 140).
 DESTINOS_056 = {
-    "app.js": PROJECT / "src" / "docuchat" / "api" / "static" / "app.js",
-    "style.css": PROJECT / "src" / "docuchat" / "api" / "static" / "style.css",
     "base.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "base.html",
-    "index.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "index.html",
 }
 
 
@@ -177,7 +175,8 @@ def test_htmx_serve(client):
 
 def test_copias_exactas_057():
     """Los archivos copiados (no htmx) son idénticos a los de tasks/assets/057/."""
-    for nombre in ("documents.html", "_job.html"):
+    # documents.html se comprueba contra tasks/assets/141/ (spec 141).
+    for nombre in ("_job.html",):
         destino = PROJECT / "src" / "docuchat" / "api" / "templates" / nombre
         assert (ASSETS_057 / nombre).read_bytes() == destino.read_bytes(), (
             f"{nombre} difiere del origen"

@@ -6,6 +6,15 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+class EvalTurn(BaseModel):
+    """Un turno anterior de la conversación (preguntas de seguimiento, spec 162)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    question: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+
+
 class EvalQuestion(BaseModel):
     """Una pregunta de evaluación."""
 
@@ -18,6 +27,7 @@ class EvalQuestion(BaseModel):
     answer_keywords: list[str] = Field(default_factory=list)
     answerable: bool
     category: str = Field(default="general", pattern=r"^[a-z_]+$")
+    history: list[EvalTurn] = Field(default_factory=list)  # turnos anteriores
 
     @model_validator(mode="after")
     def _check_consistency(self) -> "EvalQuestion":

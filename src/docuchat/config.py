@@ -59,7 +59,18 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(default=0.0, ge=0, le=2)
     llm_thinking: bool = False  # razonamiento de Qwen (más lento); se pasa como enable_thinking
     context_max_chars: int = Field(default=6000, gt=0)  # tope del contexto que se manda al LLM
+    pinned_max_chars: int = Field(default=24000, gt=0)  # tope con documentos anclados
+    conversation_enabled: bool = False  # reescribe la pregunta con el historial (spec 160)
+    conversation_max_turns: int = Field(default=4, gt=0)  # turnos que ve la reescritura
+    condense_max_chars: int = Field(default=400, gt=0)  # reescritura más larga → se descarta
+    conversations_list_max: int = Field(default=50, gt=0)  # conversaciones que lista la API
     # API web
+    upload_max_mb: int = Field(default=50, gt=0)  # tamaño máximo por archivo subido (spec 180)
+    watch_enabled: bool = False  # ingesta automática al cambiar documents_dir (spec 181)
+    watch_interval: float = Field(default=5.0, gt=0)  # segundos entre comprobaciones
+    web_max_mb: int = Field(default=5, gt=0)  # tamaño máximo de una página web (spec 190)
+    web_user_agent: str = "DocuChat-Local/1.2"
+    web_dir: str = "web"  # subcarpeta de documents_dir para las páginas web
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8001, gt=0, le=65535)  # 8000 lo usa oMLX
 
@@ -91,6 +102,11 @@ class Settings(BaseSettings):
     def context_cache_path(self) -> Path:
         """Caché SQLite de contextos generados (reset_index no la borra)."""
         return self.data_dir / "context_cache.sqlite3"
+
+    @property
+    def conversations_path(self) -> Path:
+        """Archivo SQLite de las conversaciones guardadas (spec 161)."""
+        return self.data_dir / "conversations.sqlite3"
 
     @property
     def registry_path(self) -> Path:

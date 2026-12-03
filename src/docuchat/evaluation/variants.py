@@ -9,6 +9,8 @@ VARIANTS: dict[str, dict[str, object]] = {
     "sin_rerank": {"rerank_enabled": False},
     "contextual": {"contextual_enabled": True},
     "contextual_sin_rerank": {"contextual_enabled": True, "rerank_enabled": False},
+    "conversacion": {"conversation_enabled": True},
+    "sin_conversacion": {"conversation_enabled": False},
 }
 
 

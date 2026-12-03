@@ -47,7 +47,7 @@ def test_02_scan_folder_filters_hidden(tmp_path: Path) -> None:
     (tmp_path / ".oculto" / "d.txt").write_text("x")
     (tmp_path / ".e.txt").write_text("x")
     (tmp_path / "~$f.docx").write_text("x")
-    (tmp_path / "g.pptx").write_text("x")
+    (tmp_path / "g.odp").write_text("x")
     git = sub / ".git"
     git.mkdir()
     (git / "h.md").write_text("x")
@@ -113,10 +113,10 @@ def test_06_load_document_subdir(tmp_path: Path) -> None:
 
 
 def test_07_load_document_unsupported(tmp_path: Path) -> None:
-    """load_document(g.pptx, tmp_path) → UnsupportedFileError."""
-    (tmp_path / "g.pptx").write_text("x")
+    """load_document(g.odp, tmp_path) → UnsupportedFileError."""
+    (tmp_path / "g.odp").write_text("x")
     with pytest.raises(UnsupportedFileError):
-        load_document(tmp_path / "g.pptx", tmp_path)
+        load_document(tmp_path / "g.odp", tmp_path)
 
 
 # --- 8. test_08_load_folder_samples ---
