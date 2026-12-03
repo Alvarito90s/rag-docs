@@ -105,3 +105,13 @@ def test_paginas_usan_urls_versionadas(client: TestClient) -> None:
     page = client.get("/").text
     assert re.search(r'src="/static/app\.js\?v=\d+"', page)
     assert re.search(r'href="/static/style\.css\?v=\d+"', page)
+
+
+def test_favicon(client: TestClient) -> None:
+    page = client.get("/").text
+    assert re.search(
+        r'<link rel="icon" type="image/svg\+xml" href="/static/favicon\.svg\?v=\d+">', page
+    )
+    resp = client.get("/static/favicon.svg")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("image/svg+xml")
