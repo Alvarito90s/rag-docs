@@ -1,59 +1,107 @@
 {% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% set active = "ask" %}
+{% block body_class %}page-ask{% if conversation_enabled %} conv{% endif %}{% endblock %}
+{% block header_left %}{% if conversation_enabled %}
+<button id="sidebar-toggle" class="icon-btn" type="button" aria-controls="sidebar" aria-expanded="true"
+        aria-label="Conversaciones guardadas" title="Conversaciones guardadas">{{ icon("sidebar") }}</button>
+{% endif %}{% endblock %}
 {% block content %}
+<aside id="sidebar" class="sidebar" aria-label="Conversaciones"{% if not conversation_enabled %} hidden{% endif %}>
+  <button id="new-conversation" class="btn btn-secondary btn-block" type="button">{{ icon("plus") }}Nueva conversación</button>
+  <section id="saved" class="saved" hidden aria-labelledby="saved-title">
+    <h2 id="saved-title" class="sidebar-title">Conversaciones guardadas</h2>
+    <ul id="saved-list" class="saved-list"></ul>
+  </section>
+  <p id="saved-empty" class="sidebar-empty">Aún no hay conversaciones guardadas. Se guardan solas al preguntar.</p>
+</aside>
+<div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 <div id="layout" class="layout">
 <div class="main-col">
-<form id="ask-form" data-conversation="{{ 1 if conversation_enabled else 0 }}">
-  <textarea id="question" name="question" rows="3" required
-            placeholder="Pregunta algo sobre tus documentos…"></textarea>
-  <div class="ask-row">
-    <button id="ask-button" type="submit">Preguntar</button>
+<div id="conversation" class="conversation" hidden>
+  <ol id="thread" class="thread"></ol>
+</div>
+<section id="result" class="result" hidden aria-live="polite">
+  <h1 id="current-question" class="query-title" hidden></h1>
+  <p id="query-line" class="trace-chip" hidden>{{ icon("search") }}<span id="query-text"></span></p>
+  <article id="answer-card" class="answer-card">
+    <div id="answer" class="answer prose"></div>
+    <div class="answer-tools">
+      <button id="copy-answer" class="btn btn-ghost btn-sm" type="button" hidden>{{ icon("copy", "when-idle") }}{{ icon("check", "when-done") }}<span>Copiar respuesta</span></button>
+    </div>
+  </article>
+  <p id="warning" class="callout callout-warn" hidden></p>
+  <div class="sources-head">
+    <h2 id="sources-title" hidden>Fuentes</h2>
+    <p id="sources-hint" class="meta" hidden>Pulsa una cita para ver el fragmento exacto.</p>
+  </div>
+  <ol id="sources" class="source-list"></ol>
+</section>
+<p id="error" class="callout callout-error" hidden></p>
+<div class="composer-wrap">
+<form id="ask-form" class="composer" data-conversation="{{ 1 if conversation_enabled else 0 }}">
+  <label class="visually-hidden" for="question">Pregunta</label>
+  <div class="composer-input">
+    <textarea id="question" name="question" rows="3" required
+              placeholder="Pregunta algo sobre tus documentos…"></textarea>
+    <button id="question-clear" class="icon-btn icon-btn-sm" type="button" aria-label="Borrar la pregunta" title="Borrar la pregunta" hidden>{{ icon("x") }}</button>
+  </div>
+  <div class="composer-bar">
     {% if documents %}
-    <label class="pin-label" for="pin">Responder con</label>
-    <select id="pin" name="pin">
-      <option value="">la búsqueda en todos los documentos</option>
-      {% for d in documents %}<option value="{{ d }}">el documento completo: {{ d }}</option>
-      {% endfor %}
-    </select>
+    <div id="pin-control" class="pin-control">
+      {{ icon("search", "pin-icon-all") }}{{ icon("pin", "pin-icon-doc") }}
+      <label class="pin-label" for="pin">Responder con</label>
+      <select id="pin" name="pin">
+        <option value="">la búsqueda en todos los documentos</option>
+        {% for d in documents %}<option value="{{ d }}">el documento completo: {{ d }}</option>
+        {% endfor %}
+      </select>
+      <button id="pin-clear" class="icon-btn icon-btn-sm" type="button" hidden
+              aria-label="Volver a la búsqueda en todos los documentos" title="Volver a la búsqueda en todos los documentos">{{ icon("x") }}</button>
+    </div>
     {% endif %}
+    <button id="ask-button" class="btn btn-primary" type="submit"><span class="spinner" aria-hidden="true"></span>{{ icon("send", "send-icon") }}<span id="ask-label">Preguntar</span><kbd class="kbd-hint" aria-hidden="true">⏎</kbd></button>
   </div>
 </form>
 {% if chunks == 0 %}
-<p class="warning">El índice está vacío. Ve a <a href="/documents">Documentos</a> e indexa la carpeta.</p>
+<p class="callout callout-warn">{{ icon("alert") }}<span>El índice está vacío. Ve a <a href="/documents">Documentos</a> e indexa la carpeta.</span></p>
 {% else %}
-<p class="meta">{{ chunks }} fragmentos indexados · {{ llm_model }}</p>
+<p class="meta status-line"><span class="status-dot" aria-hidden="true"></span>{{ chunks }} fragmentos indexados · {{ llm_model }}</p>
 {% endif %}
-<details id="saved" class="saved" hidden>
-  <summary>Conversaciones guardadas</summary>
-  <ul id="saved-list" class="saved-list"></ul>
-</details>
-<div id="conversation" class="conversation" hidden>
-  <div class="conversation-head">
-    <h2>Conversación</h2>
-    <button id="new-conversation" class="secondary" type="button">Nueva conversación</button>
-  </div>
-  <ol id="thread" class="thread"></ol>
 </div>
-<section id="result" hidden>
-  <p id="current-question" class="turn-q" hidden></p>
-  <p id="query-line" class="meta" hidden></p>
-  <div id="answer" class="answer"></div>
-  <p id="warning" class="warning" hidden></p>
-  <h2 id="sources-title" hidden>Fuentes</h2>
-  <p id="sources-hint" class="meta" hidden>Pulsa una cita para ver el fragmento exacto.</p>
-  <ol id="sources"></ol>
-</section>
-<p id="error" class="error" hidden></p>
+{% if chunks %}
+<div id="suggestions" class="suggestions">
+  <p class="suggestions-title">Todo se responde en este equipo, con citas a la página exacta. Puedes empezar por:</p>
+  <div class="chips">
+    <button class="chip" type="button">Resume los puntos clave de un documento</button>
+    <button class="chip" type="button">¿Qué plazos, importes o condiciones se mencionan?</button>
+    <button class="chip" type="button">Busca un código de error o procedimiento técnico</button>
+  </div>
+</div>
+{% endif %}
 </div>
 <aside id="evidence" class="evidence" hidden aria-labelledby="evidence-title" tabindex="-1">
   <div class="evidence-head">
+    {{ icon("inspect") }}
     <h2 id="evidence-title">Evidencia</h2>
-    <button id="evidence-close" class="icon-button" type="button" aria-label="Cerrar el panel">×</button>
+    <kbd class="kbd-hint">Esc</kbd>
+    <button id="evidence-close" class="icon-btn" type="button" aria-label="Cerrar el panel">{{ icon("x") }}</button>
   </div>
-  <p id="evidence-meta" class="meta"></p>
-  <p id="evidence-context" class="evidence-context" hidden></p>
-  <blockquote id="evidence-text" class="evidence-text"></blockquote>
-  <a id="evidence-open" href="#" target="_blank" rel="noopener">Abrir el documento en esta página</a>
+  <div id="evidence-body" class="evidence-body">
+    <div id="evidence-meta" class="evidence-meta"></div>
+    <p id="evidence-context" class="context-block" hidden></p>
+    <blockquote id="evidence-text" class="evidence-text"></blockquote>
+  </div>
+  <div class="evidence-foot">
+    <a id="evidence-open" class="btn btn-secondary btn-block" href="#" target="_blank" rel="noopener">Abrir el documento en esta página</a>
+  </div>
 </aside>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', path='app.js') }}"></script>{% endblock %}
+{% block scripts %}
+<script src="{{ static_url('markdown.js') }}"></script>
+<script src="{{ static_url('render.js') }}"></script>
+<script src="{{ static_url('conversations.js') }}"></script>
+<script src="{{ static_url('composer.js') }}"></script>
+<script src="{{ static_url('app.js') }}"></script>
+{% endblock %}

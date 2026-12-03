@@ -126,8 +126,11 @@ def test_documents_formulario(client: TestClient) -> None:
 
 
 def test_copias_exactas_180() -> None:
-    # documents.html se compara con tasks/assets/190/ (la spec 190 sustituye a la 180)
-    origenes = {"documents.html": ASSETS_180.parent / "190", "_upload.html": ASSETS_180}
+    # documents.html y _upload.html se comparan con tasks/assets/200/ (rediseño de la UI)
+    origenes = {
+        "documents.html": ASSETS_180.parent / "200",
+        "_upload.html": ASSETS_180.parent / "200",
+    }
     for nombre, origen in origenes.items():
         assert (origen / nombre).read_bytes() == (TEMPLATES / nombre).read_bytes(), (
             f"{nombre} difiere de {origen}"

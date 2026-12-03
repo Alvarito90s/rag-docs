@@ -57,9 +57,9 @@ def test_enlaces(ingested: TestClient) -> None:
 
 def test_copias_exactas_141() -> None:
     pares = {
-        ASSETS / "141" / "indexed.html": TEMPLATES / "indexed.html",
-        ASSETS / "190" / "documents.html": TEMPLATES / "documents.html",  # spec 190
-        ASSETS / "182" / "style.css": STATIC / "style.css",  # spec 182
+        ASSETS / "200" / "indexed.html": TEMPLATES / "indexed.html",
+        ASSETS / "200" / "documents.html": TEMPLATES / "documents.html",  # rediseño 200
+        ASSETS / "200" / "style.css": STATIC / "style.css",  # rediseño 200
     }
     for origen, destino in pares.items():
         assert origen.read_bytes() == destino.read_bytes(), f"{destino.name} difiere de {origen}"

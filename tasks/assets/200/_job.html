@@ -1,0 +1,15 @@
+{% from "_macros.html" import icon %}
+{% if message %}
+<div id="job" class="job callout callout-error" role="status">{{ icon("error") }}<span>{{ message }}</span></div>
+{% elif job is none %}
+<div id="job"></div>
+{% elif job.status == "running" %}
+<div id="job" class="job job-running" role="status" hx-get="/ui/ingest/{{ job.id }}" hx-trigger="every 1s" hx-swap="outerHTML">
+  <p class="job-text">Indexando {{ job.done }}/{{ job.total }}{% if job.current %}: {{ job.current }}{% endif %}…</p>
+  <div class="progress{% if not job.total %} indeterminate{% endif %}"><span id="job-bar" style="width: {{ (100 * job.done / job.total) | round(1) if job.total else 0 }}%"></span></div>
+</div>
+{% elif job.status == "done" %}
+<div id="job" class="job callout callout-ok" role="status">{{ icon("success") }}<span>Ingesta terminada: {{ job.stats.added }} añadidos, {{ job.stats.updated }} actualizados, {{ job.stats.unchanged }} sin cambios, {{ job.stats.removed }} eliminados, {{ job.stats.errors }} con errores.</span></div>
+{% else %}
+<div id="job" class="job callout callout-error" role="status">{{ icon("error") }}<span>La ingesta falló: {{ job.error }}</span></div>
+{% endif %}

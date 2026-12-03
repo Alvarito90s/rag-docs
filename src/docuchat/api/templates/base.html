@@ -1,18 +1,37 @@
-<!doctype html>
+{% from "_macros.html" import icon %}<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{% block title %}DocuChat Local{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  <script>
+    try {
+      const t = localStorage.getItem("docuchat-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="{{ static_url('style.css') }}">
   {% block head %}{% endblock %}
 </head>
-<body>
-  <header>
-    <a class="brand" href="/">DocuChat Local</a>
-    <nav><a href="/">Preguntar</a><a href="/documents">Documentos</a></nav>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "_icons.html" %}
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="topbar-left">
+      {% block header_left %}{% endblock %}
+      <a class="brand" href="/">{{ icon("brand", "brand-mark") }}<span>DocuChat Local</span></a>
+    </div>
+    <nav class="tabs" aria-label="Principal">
+      <a href="/"{% if active == "ask" %} aria-current="page"{% endif %}>Preguntar</a>
+      <a href="/documents"{% if active == "documents" %} aria-current="page"{% elif active == "indexed" %} class="is-parent"{% endif %}>Documentos</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Tema: automático" title="Tema: automático">
+      {{ icon("auto", "theme-auto") }}{{ icon("sun", "theme-light") }}{{ icon("moon", "theme-dark") }}
+    </button>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  <main id="main" class="{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  <script src="{{ static_url('common.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

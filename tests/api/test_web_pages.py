@@ -12,7 +12,7 @@ from docuchat.config import Settings
 from docuchat.ingest.web_fetch import FetchedPage, WebFetchError, fetch_page
 
 PROJECT = Path(__file__).resolve().parents[2]
-ASSETS_190 = PROJECT / "tasks" / "assets" / "190"
+ASSETS_190 = PROJECT / "tasks" / "assets" / "200"  # rediseño de la UI (200)
 TEMPLATES = PROJECT / "src" / "docuchat" / "api" / "templates"
 HTML = "<html><head><title>Blog</title></head><body><article><p>Texto del post.</p></article>"
 

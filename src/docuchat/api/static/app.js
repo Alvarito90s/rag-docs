@@ -1,41 +1,50 @@
 "use strict";
 
+// Página «Preguntar»: streaming SSE de /api/ask, Markdown, citas [n] y panel de evidencia.
+// conversations.js (cargado antes) añade el hilo y las conversaciones guardadas.
+
 const form = document.getElementById("ask-form");
 const question = document.getElementById("question");
+const questionClear = document.getElementById("question-clear");
 const button = document.getElementById("ask-button");
+const askLabel = document.getElementById("ask-label");
 const layout = document.getElementById("layout");
 const result = document.getElementById("result");
+const answerCard = document.getElementById("answer-card");
 const answer = document.getElementById("answer");
+const copyButton = document.getElementById("copy-answer");
 const warning = document.getElementById("warning");
 const sourcesTitle = document.getElementById("sources-title");
 const sourcesHint = document.getElementById("sources-hint");
 const sources = document.getElementById("sources");
 const errorBox = document.getElementById("error");
 const pin = document.getElementById("pin"); // no existe con el índice vacío
+const pinControl = document.getElementById("pin-control");
+const pinClear = document.getElementById("pin-clear");
 const queryLine = document.getElementById("query-line");
+const queryText = document.getElementById("query-text");
 const currentQuestionLine = document.getElementById("current-question");
-const conversation = document.getElementById("conversation");
-const thread = document.getElementById("thread");
-const newConversation = document.getElementById("new-conversation");
-// Conversación (spec 160): solo si el servidor tiene conversation_enabled.
-const conversationOn = form.dataset.conversation === "1";
-let history = []; // turnos completados: { question, answer }
-let lastDone = null; // evento done de la pregunta en curso
-// Conversaciones guardadas (spec 161): id de la abierta y lista del servidor.
-const saved = document.getElementById("saved");
-const savedList = document.getElementById("saved-list");
-const MAX_HISTORY = 20; // AskRequest.history admite como mucho 20 turnos
-let conversationId = null;
+const suggestions = document.getElementById("suggestions");
 const evidence = document.getElementById("evidence");
+const evidenceBody = document.getElementById("evidence-body");
 const evidenceMeta = document.getElementById("evidence-meta");
 const evidenceContext = document.getElementById("evidence-context");
 const evidenceText = document.getElementById("evidence-text");
 const evidenceOpen = document.getElementById("evidence-open");
 const evidenceClose = document.getElementById("evidence-close");
 
+// Conversación (spec 160): solo si el servidor tiene conversation_enabled.
+const conversationOn = form.dataset.conversation === "1";
+const MAX_HISTORY = 20; // AskRequest.history admite como mucho 20 turnos
+let history = []; // turnos completados: { question, answer }
+let lastDone = null; // evento done de la pregunta en curso
+let conversationId = null; // conversación guardada abierta (spec 161)
+
 // Fuentes de la última respuesta (número → fuente) y la pregunta que la produjo.
 let currentSources = new Map();
 let currentQuestion = "";
+let streamText = "";
+let renderQueued = false;
 
 // Palabras de 4 letras o más que no merece la pena resaltar.
 const STOPWORDS = new Set([
@@ -54,7 +63,7 @@ function escapeHtml(text) {
 }
 
 function normalize(word) {
-  return word.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 // Términos de la pregunta que se resaltan: palabras de 4+ letras que no son vacías
@@ -79,159 +88,84 @@ function highlight(text, query) {
     .join("");
 }
 
-function linkCitations(text, list) {
-  const byNumber = new Map(list.map((s) => [s.number, s]));
-  return escapeHtml(text).replace(/\[(\d+)\]/g, (match, n) => {
-    const s = byNumber.get(Number(n));
-    if (!s) return match;
-    const title = escapeHtml(`${s.source}, p. ${s.page}`);
-    return `<a class="cite" data-n="${s.number}" href="${s.url}" target="_blank" title="${title}">${match}</a>`;
+const CITE_RE = /\[\s*(\d+(?:\s*[,;]\s*\d+)*)\s*\]/g;
+
+// Sustituye [n] (o [n, m]) en el texto ya renderizado, fuera de código y enlaces.
+// Sin lista (streaming) son píldoras provisionales; con lista, enlaces a /files/…#page=N.
+function linkCitations(root, list) {
+  const byNumber = list ? new Map(list.map((s) => [s.number, s])) : null;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (node) =>
+      node.parentElement.closest("code, pre, a") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue;
+    const matches = [...text.matchAll(CITE_RE)];
+    if (matches.length === 0) continue;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    for (const m of matches) {
+      const nums = m[1].split(/\s*[,;]\s*/).map(Number);
+      if (byNumber && !nums.some((n) => byNumber.has(n))) continue; // sin fuente: texto tal cual
+      frag.append(text.slice(last, m.index));
+      for (const n of nums) frag.append(citeNode(n, byNumber));
+      last = m.index + m[0].length;
+    }
+    frag.append(text.slice(last));
+    node.replaceWith(frag);
+  }
 }
 
 function showEvidence(n) {
   const s = currentSources.get(n);
   if (!s) return;
-  const parts = [`[${s.number}]`, s.source, `p. ${s.page}`];
-  if (s.heading) parts.push(s.heading);
-  if (typeof s.rerank_score === "number") parts.push(`relevancia ${s.rerank_score.toFixed(2)}`);
-  evidenceMeta.textContent = parts.join(" · ");
+  evidenceMeta.replaceChildren(chip("cite-num", String(s.number)), chip("doc-name", s.source, s.source));
+  evidenceMeta.append(chip("page", `p. ${s.page}`));
+  if (s.heading) evidenceMeta.append(chip("heading", s.heading, s.heading));
+  if (typeof s.rerank_score === "number") {
+    const tier = s.rerank_score >= 0.7 ? "high" : s.rerank_score >= 0.4 ? "mid" : "low";
+    evidenceMeta.append(chip(`score score-${tier}`, `relevancia ${s.rerank_score.toFixed(2)}`));
+  }
   evidenceContext.textContent = s.context ? `Contexto: ${s.context}` : "";
   evidenceContext.hidden = !s.context;
   evidenceText.innerHTML = highlight(s.text || "", currentQuestion);
   evidenceOpen.href = s.url;
-  evidenceOpen.textContent = `Abrir ${s.source} en la página ${s.page}`;
+  evidenceOpen.replaceChildren(icon("file"), el("span", "", `Abrir ${s.source} en la página ${s.page}`), icon("external"));
   for (const a of result.querySelectorAll("a[data-n]")) {
     a.classList.toggle("active", Number(a.dataset.n) === n);
   }
   evidence.hidden = false;
   layout.classList.add("with-evidence");
+  document.body.classList.add("evidence-open");
+  syncSidebar();
+  const mark = evidenceText.querySelector("mark");
+  evidenceBody.scrollTop = mark ? Math.max(0, mark.offsetTop - 64) : 0;
   evidence.focus({ preventScroll: window.innerWidth > 960 });
-  if (window.innerWidth <= 960) evidence.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (window.innerWidth <= 960) evidence.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function hideEvidence() {
   evidence.hidden = true;
   layout.classList.remove("with-evidence");
+  document.body.classList.remove("evidence-open");
   for (const a of result.querySelectorAll("a.active")) a.classList.remove("active");
-}
-
-function renderThread() {
-  thread.innerHTML = "";
-  for (const turn of history) {
-    const li = document.createElement("li");
-    const q = document.createElement("p");
-    q.className = "turn-q";
-    q.textContent = turn.question;
-    const a = document.createElement("p");
-    a.className = "turn-a";
-    // las citas de turnos anteriores ya no enlazan a nada: se quitan del hilo
-    a.textContent = turn.answer.replace(/\s*\[\d+(?:\s*[,;]\s*\d+)*\]/g, "");
-    li.append(q, a);
-    thread.appendChild(li);
-  }
-}
-
-function setConversationId(id) {
-  conversationId = id;
-  window.history.replaceState(null, "", id ? `/?c=${encodeURIComponent(id)}` : "/");
-  for (const li of savedList.children) li.classList.toggle("current", li.dataset.id === id);
-}
-
-function formatWhen(iso) {
-  const date = new Date(iso);
-  return date.toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
-}
-
-async function refreshSaved() {
-  const response = await fetch("/api/conversations");
-  if (!response.ok) return;
-  const list = await response.json();
-  savedList.innerHTML = "";
-  for (const c of list) {
-    const li = document.createElement("li");
-    li.dataset.id = c.id;
-    li.classList.toggle("current", c.id === conversationId);
-    const open = document.createElement("button");
-    open.type = "button";
-    open.className = "saved-open";
-    open.textContent = c.title;
-    open.title = c.title;
-    open.addEventListener("click", () => openConversation(c.id));
-    const when = document.createElement("span");
-    when.className = "saved-when";
-    when.textContent = `${formatWhen(c.updated_at)} · ${c.turns} ${c.turns === 1 ? "turno" : "turnos"}`;
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "secondary";
-    del.textContent = "Borrar";
-    del.setAttribute("aria-label", `Borrar «${c.title}»`);
-    del.addEventListener("click", () => deleteConversation(c.id, c.title));
-    li.append(open, when, del);
-    savedList.appendChild(li);
-  }
-  saved.hidden = list.length === 0;
-}
-
-async function openConversation(id) {
-  errorBox.hidden = true;
-  const response = await fetch(`/api/conversations/${encodeURIComponent(id)}`);
-  if (!response.ok) {
-    showError(response.status === 404 ? "la conversación ya no existe" : `HTTP ${response.status}`);
-    setConversationId(null);
-    return;
-  }
-  const data = await response.json();
-  history = data.turns.map((t) => ({ question: t.question, answer: t.answer }));
-  renderThread();
-  conversation.hidden = history.length === 0;
-  result.hidden = true;
-  hideEvidence();
-  setConversationId(id);
-  question.value = "";
-  question.focus();
-}
-
-async function deleteConversation(id, title) {
-  if (!window.confirm(`¿Borrar la conversación «${title}»?`)) return;
-  const response = await fetch(`/api/conversations/${encodeURIComponent(id)}`, { method: "DELETE" });
-  if (!response.ok && response.status !== 404) {
-    showError(`HTTP ${response.status}`);
-    return;
-  }
-  if (id === conversationId) resetConversation();
-  await refreshSaved();
-}
-
-function resetConversation() {
-  history = [];
-  setConversationId(null);
-  renderThread();
-  conversation.hidden = true;
-  result.hidden = true;
-  queryLine.hidden = true;
-  currentQuestionLine.hidden = true;
-  hideEvidence();
-  question.value = "";
-  question.focus();
+  syncSidebar();
 }
 
 function showDone(data) {
   lastDone = data;
   currentSources = new Map(data.sources.map((s) => [s.number, s]));
-  if (!data.no_answer) answer.innerHTML = linkCitations(data.text, data.sources);
-  sources.innerHTML = "";
-  for (const s of data.sources) {
-    const li = document.createElement("li");
-    li.value = s.number;
-    const a = document.createElement("a");
-    a.href = s.url;
-    a.target = "_blank";
-    a.dataset.n = String(s.number);
-    a.textContent = `${s.source}, p. ${s.page}`;
-    li.appendChild(a);
-    sources.appendChild(li);
+  answerCard.hidden = false;
+  if (data.no_answer) {
+    answerCard.classList.add("no-answer");
+    answer.replaceChildren(icon("search"), el("p", "", streamText.trim() || data.text));
+  } else {
+    renderAnswer(data.text, data.sources, false);
+    copyButton.hidden = false;
   }
+  sources.replaceChildren(...data.sources.map(sourceItem));
   sourcesTitle.hidden = data.sources.length === 0;
   sourcesHint.hidden = data.sources.length === 0;
   const lines = [...(data.notes || [])];
@@ -239,32 +173,26 @@ function showDone(data) {
     const nums = data.invalid_citations.map((n) => `[${n}]`).join(", ");
     lines.push(`Citas sin fuente descartadas: ${nums}`);
   }
-  warning.textContent = lines.join("\n");
+  warning.replaceChildren(icon("alert"), el("span", "", lines.join("\n")));
   warning.hidden = lines.length === 0;
 }
 
 function showError(message) {
-  errorBox.textContent = `Error: ${message}`;
+  errorBox.replaceChildren(icon("error"), el("span", "", `Error: ${message}`));
   errorBox.hidden = false;
+  flushRender();
+  if (!lastDone && streamText === "") answerCard.hidden = true; // sin caja hueca encima
 }
 
 function handleEvent(event, data) {
   if (event === "query") {
-    queryLine.textContent = `Buscado como: ${data.text}`;
+    queryText.textContent = `Buscado como: ${data.text}`;
     queryLine.hidden = false;
-  } else if (event === "token") answer.textContent += data.text;
-  else if (event === "done") showDone(data);
+  } else if (event === "token") {
+    streamText += data.text;
+    scheduleRender();
+  } else if (event === "done") showDone(data);
   else if (event === "error") showError(data.message);
-}
-
-function parseBlock(block) {
-  let event = "message";
-  let data = "";
-  for (const line of block.split("\n")) {
-    if (line.startsWith("event: ")) event = line.slice(7);
-    else if (line.startsWith("data: ")) data += line.slice(6);
-  }
-  return data ? [event, JSON.parse(data)] : null;
 }
 
 async function ask(text) {
@@ -299,57 +227,49 @@ async function ask(text) {
   if (!finished) showError("la conexión se cerró sin respuesta");
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const text = question.value.trim();
-  if (!text) return;
+function startTurn(text) {
   currentQuestion = text;
   currentSources = new Map();
   lastDone = null;
+  streamText = "";
   hideEvidence();
-  if (conversationOn) {
-    renderThread(); // los turnos anteriores, encima de la respuesta nueva
-    currentQuestionLine.textContent = text;
-    currentQuestionLine.hidden = false;
-  }
+  if (suggestions) suggestions.hidden = true;
+  if (conversationOn) renderThread(); // los turnos anteriores, encima de la respuesta nueva
+  currentQuestionLine.textContent = text;
+  currentQuestionLine.hidden = false;
   queryLine.hidden = true;
-  answer.textContent = "";
+  answerCard.hidden = false;
+  answerCard.classList.remove("no-answer");
+  answer.innerHTML = SKELETON;
+  copyButton.hidden = true;
   sources.innerHTML = "";
   sourcesTitle.hidden = true;
   sourcesHint.hidden = true;
   warning.hidden = true;
   errorBox.hidden = true;
   result.hidden = false;
-  button.disabled = true;
-  button.textContent = "Pensando…";
+  syncThreadLayout();
+  if (conversationOn) currentQuestionLine.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = question.value.trim();
+  if (!text || button.disabled) return;
+  startTurn(text);
+  setBusy(true);
   try {
     await ask(text);
-    if (conversationOn && lastDone && !lastDone.no_answer) {
-      history.push({ question: text, answer: lastDone.text });
-      conversation.hidden = false;
-      question.value = "";
-      if (lastDone.conversation_id) {
-        setConversationId(lastDone.conversation_id);
-        refreshSaved();
-      }
-    }
+    if (conversationOn && lastDone && !lastDone.no_answer) finishTurn(text);
   } catch (err) {
     showError(err.message);
   } finally {
-    button.disabled = false;
-    button.textContent = "Preguntar";
+    setBusy(false);
   }
 });
 
-question.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    form.requestSubmit();
-  }
-});
-
-// Clic normal en una cita o una fuente: panel de evidencia. Con Ctrl/Cmd/Mayús o
-// el botón central, el enlace abre el PDF como siempre.
+// Clic normal en una cita o una fuente: panel de evidencia. Con Ctrl/Cmd/Mayús/Alt o
+// el botón central, el enlace abre el documento como siempre.
 result.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-n]");
   if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -360,15 +280,12 @@ result.addEventListener("click", (e) => {
 });
 
 evidenceClose.addEventListener("click", hideEvidence);
-newConversation.addEventListener("click", resetConversation);
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !evidence.hidden) hideEvidence();
+  if (e.key !== "Escape") return;
+  if (!evidence.hidden) hideEvidence();
+  else closeDrawer(true);
 });
 
-// Al cargar: lista de conversaciones guardadas y, con /?c=<id>, la conversación abierta.
-if (conversationOn) {
-  const initial = new URLSearchParams(window.location.search).get("c");
-  if (initial) openConversation(initial).then(refreshSaved);
-  else refreshSaved();
-}
+initComposer();
+initConversations();

@@ -7,8 +7,8 @@ import pytest
 
 PROJECT = Path(__file__).resolve().parents[2]
 
-ASSETS_056 = PROJECT / "tasks" / "assets" / "056"
-ASSETS_057 = PROJECT / "tasks" / "assets" / "057"
+ASSETS_056 = PROJECT / "tasks" / "assets" / "200"  # rediseño de la UI (200)
+ASSETS_057 = PROJECT / "tasks" / "assets" / "200"  # rediseño de la UI (200)
 
 # app.js, style.css e index.html se comprueban contra tasks/assets/140/ (spec 140).
 DESTINOS_056 = {

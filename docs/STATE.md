@@ -29,7 +29,7 @@ Lo mantiene el agente ejecutor: actualízalo al terminar cada spec.
 ## Qué funciona
 
 - `uv sync` instala todas las dependencias
-- `uv run pytest -q` → 833 passing
+- `uv run pytest -q` → 848 passing
 - `uv run ruff check .` → sin errores
 - `uv run ruff format --check .` → todo formateado
 - `uv run mypy src` → sin errores
@@ -45,6 +45,7 @@ Lo mantiene el agente ejecutor: actualízalo al terminar cada spec.
 
 ## Qué falta en la fase actual
 
+- **Rediseño visual 200 — completado** (encargo directo del humano, sin spec en `tasks/`; informe `reports/200-rediseno-ui.md`). Sistema de diseño en `style.css` por capas con tokens claro/oscuro y selector de tema; sprite SVG (`_icons.html`, `_macros.html`); Markdown seguro propio (`markdown.js`), citas en píldora, tarjetas de fuentes y panel de evidencia con cabecera y pie fijos; composer unificado con documento anclado; panel lateral de conversaciones (cajón por debajo de 1360 px con la evidencia abierta) y borrado en dos pasos; `/documents` con zona de arrastre, progreso de ingesta, filtro, orden y fechas legibles; `/indexed` con búsqueda y resaltado; 404 en HTML (`api/errors.py`). `app.js` partido en `common.js`, `render.js`, `composer.js`, `conversations.js` (todos < 300 líneas). Copias exactas movidas a `tasks/assets/200/` con autorización del humano. 15 tests nuevos en `tests/api/test_ui_rediseno.py`. Segunda pasada de pruebas: 9 fallos corregidos (Markdown, render tras error, caché de estáticos con `static_url()`, formulario web, foco del cajón, sugerencias, copiar).
 - **Fase 19 · Páginas web por URL — completada** (spec 190). `ingest/web_page.py` extrae el contenido principal a Markdown con una heurística por etiquetas y atributos. `ingest/web_fetch.py` descarga con `httpx`. `api/routes_web_pages.py` da `POST /api/web` y `/ui/web`, con formulario en `/documents`; las páginas se guardan en `documents_dir/web/*.md` con la URL de origen. Sin dependencias nuevas. 20 tests nuevos, 833 passing. Probado con un artículo real de Wikipedia.
 - **Fase 18 · Subida y carpeta vigilada — completada** (specs 180 y 181). `python-multipart` instalada. `api/uploads.py` y `api/routes_upload.py` dan `POST /api/upload` y `/ui/upload`, con formulario en `/documents` y el resultado conservado tras la recarga. `api/watcher.py` da `FolderWatcher` por sondeo, detrás de `watch_enabled=False` (`docuchat serve --watch`), y arranca en el `lifespan`. 29 tests nuevos, 811 passing. Spec 182: la tabla de `/documents` ya no desborda en móvil (scroll dentro de su caja, solo CSS), 813 passing.
 - **Fase 17 · Más formatos — completada** (specs 170, 171 y 172). Dependencias `python-pptx` y `openpyxl` autorizadas en `AGENTS.md`. `ingest/pptx_loader.py` da una página por diapositiva, con el título como heading y las notas. `ingest/table_loader.py` da una página por hoja de XLSX y una por CSV, con cada fila como «Encabezado: valor | …». `ingest/eml_loader.py` usa `ingest/html_text.py` y saca cabeceras, cuerpo y nombres de adjuntos. `DocType` tiene PPTX, XLSX, CSV y EML. 26 tests nuevos, 782 passing. El README todavía no menciona los formatos nuevos: lo hará la spec de publicación de la v1.2.

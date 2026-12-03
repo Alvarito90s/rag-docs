@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, filetype %}
+{% set active = "documents" %}
+{% block title %}Documentos · DocuChat Local{% endblock %}
+{% block body_class %}page-documents{% endblock %}
+{% block head %}<script src="{{ static_url('vendor/htmx.min.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <h1>Documentos indexados</h1>
+    <p class="meta"><span class="path-chip" title="{{ documents_dir }}">{{ icon("folder") }}Carpeta: <code>{{ documents_dir }}</code></span></p>
+    <p class="meta tabular">{{ documents | length }} {{ "documento" if documents | length == 1 else "documentos" }} · {{ documents | sum(attribute="chunks") }} fragmentos</p>
+  </div>
+  <div class="actions ingest-actions">
+    <button class="btn btn-primary" hx-post="/ui/ingest" hx-target="#job" hx-swap="outerHTML">{{ icon("refresh") }}Actualizar índice</button>
+    <button class="btn btn-caution" hx-post="/ui/ingest?reset=true" hx-target="#job" hx-swap="outerHTML"
+            hx-confirm="¿Borrar el índice y reconstruirlo desde cero?">{{ icon("rebuild") }}Reconstruir desde cero</button>
+  </div>
+</div>
+{% include "_job.html" %}
+<div class="intake-grid">
+<form class="card upload" hx-post="/ui/upload" hx-encoding="multipart/form-data"
+      hx-target="#upload-result" hx-swap="outerHTML">
+  <h2 class="card-title">{{ icon("upload") }}Añadir documentos</h2>
+  <label class="dropzone" for="upload-files">
+    <input id="upload-files" class="visually-hidden" type="file" name="files" multiple required accept="{{ accept }}">
+    <span class="dropzone-main">Arrastra archivos aquí o <span class="link-like">elígelos en tu equipo</span></span>
+    <span class="dropzone-hint">PDF, DOCX, PPTX, XLSX, CSV, EML, MD o TXT</span>
+  </label>
+  <div id="upload-chosen" class="chosen" hidden></div>
+  <div class="card-foot">
+    <label class="checkbox-row"><input type="checkbox" name="overwrite" value="true"><span>Sustituir si ya existen</span></label>
+    <button class="btn btn-primary" type="submit">Subir e indexar</button>
+  </div>
+</form>
+<form id="web-form" class="card upload" hx-post="/ui/web" hx-target="#upload-result" hx-swap="outerHTML">
+  <h2 class="card-title">{{ icon("globe") }}Añadir página web</h2>
+  <label class="field-label" for="web-url">Dirección de la página</label>
+  <div class="input-icon">
+    {{ icon("globe") }}
+    <input id="web-url" type="url" name="url" required placeholder="https://…" autocomplete="url">
+  </div>
+  <p class="field-help">Se guarda el artículo limpio como Markdown en <code>web/</code> y se indexa como un documento más.</p>
+  <div class="card-foot">
+    <button class="btn btn-primary" type="submit">Añadir página web</button>
+  </div>
+</form>
+</div>
+{% if upload %}{% with saved=upload.saved, skipped=upload.skipped, message=upload.message, job=none %}{% include "_upload.html" %}{% endwith %}
+{% else %}<div id="upload-result"></div>{% endif %}
+{% if documents %}
+<section class="table-card" aria-labelledby="table-title">
+  <div class="table-toolbar">
+    <h2 id="table-title" class="visually-hidden">Lista de documentos</h2>
+    <div class="input-icon input-sm">
+      {{ icon("search") }}
+      <input id="doc-filter" type="search" placeholder="Filtrar por nombre o formato…" aria-label="Filtrar documentos">
+    </div>
+    <span id="doc-count" class="meta tabular" aria-live="polite">{{ documents | length }} de {{ documents | length }}</span>
+  </div>
+  <div class="table-scroll">
+  <table id="doc-table">
+    <thead><tr>
+      <th aria-sort="ascending"><button class="sort" type="button" data-sort="name">Documento{{ icon("sort") }}</button></th>
+      <th class="num"><button class="sort" type="button" data-sort="chunks">Fragmentos{{ icon("sort") }}</button></th>
+      <th><button class="sort" type="button" data-sort="date">Indexado{{ icon("sort") }}</button></th>
+      <th><span class="visually-hidden">Acciones</span></th>
+    </tr></thead>
+    <tbody>
+    {% for d in documents %}
+      <tr data-name="{{ d.source | lower }}" data-chunks="{{ d.chunks }}" data-date="{{ d.indexed_at }}">
+        <td><div class="doc-cell">{{ filetype(d.source) }}<a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.source }}</a></div></td>
+        <td class="num"><span class="count-badge">{{ d.chunks }}</span></td>
+        <td class="date"><time datetime="{{ d.indexed_at }}" title="{{ d.indexed_at }}">{{ d.indexed_at }}</time></td>
+        <td class="row-action">{% if d.chunks %}<a class="btn btn-ghost btn-sm" href="{{ d.indexed_url }}">Texto indexado{{ icon("chevron") }}</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p id="doc-none" class="table-empty" hidden>Ningún documento coincide con el filtro.</p>
+</section>
+{% else %}
+<div class="empty-state">
+  {{ icon("folder", "empty-icon") }}
+  <p class="empty-title">No hay documentos indexados.</p>
+  <p class="meta">Copia archivos en la carpeta y pulsa «Actualizar índice», o súbelos desde aquí arriba.</p>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ static_url('documents.js') }}"></script>{% endblock %}

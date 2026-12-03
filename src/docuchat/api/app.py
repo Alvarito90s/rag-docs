@@ -104,6 +104,11 @@ def create_app(
     app.include_router(web_pages_router)
     app.include_router(web_router)
 
+    from docuchat.api.errors import install_html_404
+    from docuchat.api.routes_web import TEMPLATES
+
+    install_html_404(app, TEMPLATES)
+
     app.mount(
         "/static",
         StaticFiles(directory=Path(__file__).parent / "static"),

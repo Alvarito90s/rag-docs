@@ -18,6 +18,17 @@ from docuchat.ingest.scanner import is_supported
 router = APIRouter()
 
 TEMPLATES = Jinja2Templates(directory=Path(__file__).parent / "templates")
+STATIC_DIR = Path(__file__).parent / "static"
+
+
+def static_url(path: str) -> str:
+    """'/static/<path>?v=<mtime>': cambia con el archivo, así no se mezclan versiones."""
+    file = STATIC_DIR / path
+    version = file.stat().st_mtime_ns if file.is_file() else 0
+    return f"/static/{path}?v={version}"
+
+
+TEMPLATES.env.globals["static_url"] = static_url
 
 
 @router.get("/", response_class=HTMLResponse)

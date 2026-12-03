@@ -1,15 +1,40 @@
 {% extends "base.html" %}
+{% from "_macros.html" import icon, filetype %}
+{% set active = "indexed" %}
 {% block title %}{{ source }} · Texto indexado · DocuChat Local{% endblock %}
+{% block body_class %}page-indexed{% endblock %}
 {% block content %}
-<p class="meta"><a href="/documents">← Documentos</a></p>
-<h1 class="doc-title">{{ source }}</h1>
-<p class="meta">{{ chunks | length }} fragmentos indexados · <a href="{{ url }}" target="_blank" rel="noopener">abrir el documento</a></p>
-<p class="meta">Es el texto exacto que ve la búsqueda. Si una respuesta no encuentra algo que está en el documento, compruébalo aquí.</p>
+<div class="page-head page-head-doc">
+  <div class="page-head-text">
+    <a class="back-pill" href="/documents">{{ icon("arrow-left") }}Documentos</a>
+    <h1 class="doc-title">{{ filetype(source) }}<span>{{ source }}</span></h1>
+    <p class="meta tabular">{{ chunks | length }} fragmentos indexados</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url }}" target="_blank" rel="noopener">Abrir el documento{{ icon("external") }}</a>
+  </div>
+</div>
+<p class="callout callout-info">{{ icon("info") }}<span>Es el texto exacto que ve la búsqueda. Si una respuesta no encuentra algo que está en el documento, compruébalo aquí.</span></p>
+<div class="filter-bar" role="search">
+  <div class="input-icon">
+    {{ icon("search") }}
+    <input id="chunk-filter" type="search" placeholder="Buscar texto o apartado en estos fragmentos…" aria-label="Buscar en los fragmentos">
+  </div>
+  <span id="chunk-count" class="meta tabular" aria-live="polite">Mostrando {{ chunks | length }} de {{ chunks | length }} fragmentos</span>
+</div>
+<div id="chunks" class="chunk-list">
 {% for c in chunks %}
 <article class="chunk" id="p{{ c.page }}-c{{ c.position }}">
-  <h2 class="chunk-head">p. {{ c.page }} · fragmento {{ c.position + 1 }}{% if c.heading %} · {{ c.heading }}{% endif %}</h2>
-  {% if c.context %}<p class="evidence-context">Contexto: {{ c.context }}</p>{% endif %}
+  <header class="chunk-top">
+    <h2 class="chunk-head"><span class="badge badge-mono">p. {{ c.page }} · fragmento {{ c.position + 1 }}</span>{% if c.heading %}<span class="badge badge-heading" title="{{ c.heading }}">{{ c.heading }}</span>{% endif %}</h2>
+    <a class="chunk-open" href="{{ url }}#page={{ c.page }}" target="_blank" rel="noopener">Abrir p. {{ c.page }}{{ icon("external") }}</a>
+  </header>
+  {% if c.context %}<p class="context-block">Contexto: {{ c.context }}</p>{% endif %}
   <div class="evidence-text">{{ c.text }}</div>
 </article>
 {% endfor %}
+</div>
+<p id="chunk-none" class="table-empty" hidden>Ningún fragmento contiene ese texto.</p>
+<button id="to-top" class="btn btn-secondary btn-sm to-top" type="button" hidden>{{ icon("arrow-up") }}Subir</button>
 {% endblock %}
+{% block scripts %}<script src="{{ static_url('indexed.js') }}"></script>{% endblock %}

@@ -7,7 +7,7 @@ from typing import Any
 from starlette.testclient import TestClient
 
 PROJECT = Path(__file__).resolve().parents[2]
-ASSETS_150 = PROJECT / "tasks" / "assets" / "182"  # la spec 182 sustituye a las anteriores
+ASSETS_150 = PROJECT / "tasks" / "assets" / "200"  # el rediseño 200 sustituye a las anteriores
 DESTINOS_150 = {
     "index.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "index.html",
     "app.js": PROJECT / "src" / "docuchat" / "api" / "static" / "app.js",

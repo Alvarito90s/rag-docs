@@ -13,7 +13,7 @@ from tests.api.conftest import FakeChat
 from tests.api.test_conversation_api import events_of
 
 PROJECT = Path(__file__).resolve().parents[2]
-ASSETS_161 = PROJECT / "tasks" / "assets" / "182"  # la spec 182 sustituye a la 161
+ASSETS_161 = PROJECT / "tasks" / "assets" / "200"  # el rediseño 200 sustituye a la 161
 DESTINOS_161 = {
     "index.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "index.html",
     "app.js": PROJECT / "src" / "docuchat" / "api" / "static" / "app.js",

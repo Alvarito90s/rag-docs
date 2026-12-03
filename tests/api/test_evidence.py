@@ -13,7 +13,7 @@ from docuchat.generation.citations import Source
 from docuchat.models import Chunk, SearchResult, make_chunk_id
 
 PROJECT = Path(__file__).resolve().parents[2]
-ASSETS_140 = PROJECT / "tasks" / "assets" / "182"  # la spec 182 sustituye a las anteriores
+ASSETS_140 = PROJECT / "tasks" / "assets" / "200"  # el rediseño 200 sustituye a las anteriores
 DESTINOS_140 = {
     "index.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "index.html",
     "app.js": PROJECT / "src" / "docuchat" / "api" / "static" / "app.js",

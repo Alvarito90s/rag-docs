@@ -12,7 +12,7 @@ from docuchat.api.app import create_app
 from docuchat.config import Settings
 
 PROJECT = Path(__file__).resolve().parents[2]
-ASSETS_160 = PROJECT / "tasks" / "assets" / "182"  # la spec 182 sustituye a las anteriores
+ASSETS_160 = PROJECT / "tasks" / "assets" / "200"  # el rediseño 200 sustituye a las anteriores
 DESTINOS_160 = {
     "index.html": PROJECT / "src" / "docuchat" / "api" / "templates" / "index.html",
     "app.js": PROJECT / "src" / "docuchat" / "api" / "static" / "app.js",
