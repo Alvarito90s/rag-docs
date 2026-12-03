@@ -171,6 +171,10 @@ def ask(
         int | None,
         typer.Option("--top-k", "-k", help="Fragmentos de contexto (por defecto DOCUCHAT_TOP_K)."),
     ] = None,
+    pin: Annotated[
+        list[str] | None,
+        typer.Option("--pin", help="Ancla un documento entero (repetible)."),
+    ] = None,
 ) -> None:
     """Responde a una pregunta citando los documentos."""
     # 1. Settings y validación de top_k
@@ -193,8 +197,12 @@ def ask(
     # 3. Construir answerer y ejecutar
     try:
         answerer = build_answerer(settings, retriever=searcher, top_k=top_k)
-        answer = answerer.ask(question, on_token=lambda t: typer.echo(t, nl=False))
+        answer = answerer.ask(
+            question, on_token=lambda t: typer.echo(t, nl=False), pinned=pin or ()
+        )
         typer.echo()
+        for note in answer.notes:
+            typer.echo(f"Aviso: {note}", err=True)
     except (OpenAIError, EmbeddingError) as e:
         typer.echo()
         typer.echo(f"Error con el servidor de modelos: {type(e).__name__}: {e}", err=True)
@@ -236,11 +244,17 @@ def serve(
         int | None,
         typer.Option("--port", help="Por defecto DOCUCHAT_API_PORT."),
     ] = None,
+    watch: Annotated[
+        bool,
+        typer.Option("--watch", help="Indexa sola la carpeta cuando cambia."),
+    ] = False,
 ) -> None:
     """Arranca la app web."""
     import uvicorn
 
     settings = get_settings()
+    if watch:
+        settings = settings.model_copy(update={"watch_enabled": True})
     h = host or settings.api_host
     p = port or settings.api_port
 
@@ -251,6 +265,8 @@ def serve(
         raise typer.Exit(code=1) from None
 
     typer.echo(f"DocuChat en http://{h}:{p}")
+    if settings.watch_enabled:
+        typer.echo(f"Vigilando {settings.documents_dir} cada {settings.watch_interval:g} s")
     uvicorn.run(app, host=h, port=p)
 
 

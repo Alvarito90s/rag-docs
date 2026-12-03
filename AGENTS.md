@@ -1,6 +1,6 @@
 # DocuChat Local
 
-App RAG 100 % local: indexa documentos (PDF, DOCX, MD, TXT) y responde
+App RAG 100 % local: indexa documentos (PDF, DOCX, PPTX, XLSX, CSV, EML, MD, TXT) y responde
 preguntas con citas [documento, página] usando un LLM local.
 
 ## Tu papel: ejecutor
@@ -30,6 +30,8 @@ tarea; si una queda bloqueada, para la cadena.
 - Servidor de modelos: oMLX local (API compatible con OpenAI, exige API key)
 - Cliente LLM y embeddings: librería `openai` con base_url configurable
 - Cliente del reranker: `httpx` (la librería `openai` no tiene endpoint de rerank)
+- Loaders de Office (bloque B de la v1.2): `python-pptx` (PPTX) y `openpyxl` (XLSX); CSV y EML con la stdlib
+- Subida de archivos desde la web (fase 18): `python-multipart`
 - PROHIBIDO: LangChain, LlamaIndex, Haystack
 
 ## Estructura
@@ -84,3 +86,5 @@ docs/STATE.md      # estado del proyecto, lo mantienes tú
 - Contexto de metadatos activo por defecto (puerta H5, spec 113): «Documento «fuente». Primera frase.»,
   sin LLM. Hit@1 híbrido v2 0.771 → 0.929 e implícitas 0.2 → 1.0, con 0 s de ingesta extra; mejor que el
   contexto con LLM por chunk (0.900–0.914, unas 40 veces más lento), que queda opcional y apagado.
+- Dependencias del bloque B autorizadas el 2026-11-27: `python-pptx`, `openpyxl` y `python-multipart`.
+  `trafilatura` (fase 19) y `mcp` (fase 23) siguen sin autorizar: la fase 19 empieza con `html.parser`.

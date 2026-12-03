@@ -93,6 +93,17 @@ class VectorStore:
         ]
         return sorted(chunks, key=lambda c: (c.source, c.page, c.position))
 
+    def chunks_for_source(self, source: str) -> list[Chunk]:
+        """Los chunks de un documento, ordenados por (page, position); [] si no está."""
+        result = self._collection.get(where={"source": source}, include=["documents", "metadatas"])
+        docs = result["documents"] or []
+        metadatas = result["metadatas"] or []
+        chunks = [
+            chunk_from_record(cid, doc, meta)
+            for cid, doc, meta in zip(result["ids"], docs, metadatas, strict=True)
+        ]
+        return sorted(chunks, key=lambda c: (c.page, c.position))
+
     def get_chunks(self, ids: Sequence[str]) -> list[Chunk]:
         """Los chunks de esos ids, en el orden pedido; los que no existen se omiten."""
         if not ids:

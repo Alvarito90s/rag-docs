@@ -1,0 +1,4376 @@
+{
+  "date": "2026-11-23 19:19",
+  "llm_model": "Qwen3.6-35B-A3B-6bit",
+  "embedding_model": "Qwen3-Embedding-0.6B-4bit-DWQ",
+  "variants": [
+    "base",
+    "rerank"
+  ],
+  "retrieval": [
+    {
+      "chunk_size": 500,
+      "mode": "hybrid",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.9,
+      "mrr": 0.7479931972789116,
+      "misses": [
+        "p02",
+        "p08",
+        "i04",
+        "i07",
+        "i08",
+        "i09",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.8,
+          "mrr": 0.5469444444444445
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8666666666666666
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.825
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.5,
+          "mrr": 0.2640079365079365
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "vector",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.8714285714285714,
+      "mrr": 0.7407312925170068,
+      "misses": [
+        "p05",
+        "n09",
+        "i03",
+        "i05",
+        "i07",
+        "i08",
+        "i10",
+        "f04",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.85
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.725
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.9,
+          "mrr": 0.7726190476190476
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.7533333333333333
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.2,
+          "hit_at_5": 0.5,
+          "mrr": 0.32166666666666666
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.8,
+          "mrr": 0.7625
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "bm25",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.6857142857142857,
+      "hit_at_5": 0.8428571428571429,
+      "mrr": 0.7502777777777778,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i04",
+        "i08",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.4,
+          "mrr": 0.35694444444444445
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9166666666666666
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.7,
+          "mrr": 0.29333333333333333
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9099999999999999
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "hybrid",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.8571428571428571,
+      "mrr": 0.7382312925170068,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "i02",
+        "i03",
+        "i04",
+        "i05",
+        "i07",
+        "i08",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.7,
+          "mrr": 0.55
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.82
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.3,
+          "mrr": 0.18095238095238095
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8833333333333334
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "vector",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.6,
+      "hit_at_5": 0.8285714285714286,
+      "mrr": 0.7131122448979592,
+      "misses": [
+        "p05",
+        "p08",
+        "n09",
+        "i02",
+        "i03",
+        "i05",
+        "i07",
+        "i08",
+        "i09",
+        "i10",
+        "f04",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.85
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.8,
+          "mrr": 0.6916666666666667
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.75
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.745
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.3,
+          "mrr": 0.17833333333333332
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.8,
+          "mrr": 0.7767857142857143
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "bm25",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.7,
+      "hit_at_5": 0.8,
+      "mrr": 0.7518820861678005,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i03",
+        "i04",
+        "i07",
+        "i08",
+        "i10",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.4,
+          "mrr": 0.36
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9111111111111111
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.4,
+          "mrr": 0.2503968253968254
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9166666666666666
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "hybrid",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.6428571428571429,
+      "hit_at_5": 0.8571428571428571,
+      "mrr": 0.7382312925170068,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "i02",
+        "i03",
+        "i04",
+        "i05",
+        "i07",
+        "i08",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.5,
+          "hit_at_5": 0.7,
+          "mrr": 0.55
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.82
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.3,
+          "mrr": 0.16428571428571428
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "vector",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.6,
+      "hit_at_5": 0.8428571428571429,
+      "mrr": 0.7154931972789116,
+      "misses": [
+        "p05",
+        "n09",
+        "i02",
+        "i03",
+        "i05",
+        "i07",
+        "i08",
+        "i09",
+        "i10",
+        "f04",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.85
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.7083333333333333
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.75
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.745
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.3,
+          "mrr": 0.17833333333333332
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.8,
+          "mrr": 0.7767857142857143
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "bm25",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.7,
+      "hit_at_5": 0.8142857142857143,
+      "mrr": 0.7526984126984128,
+      "misses": [
+        "p01",
+        "p02",
+        "p05",
+        "p08",
+        "p09",
+        "p10",
+        "d10",
+        "i02",
+        "i03",
+        "i04",
+        "i07",
+        "i08",
+        "f08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.4,
+          "mrr": 0.36
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9111111111111111
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.1,
+          "hit_at_5": 0.5,
+          "mrr": 0.25611111111111107
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 0.9,
+          "mrr": 0.9166666666666666
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "hybrid",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.7857142857142857,
+      "hit_at_5": 0.9428571428571428,
+      "mrr": 0.8520408163265306,
+      "misses": [
+        "p02",
+        "p10",
+        "i08",
+        "i09"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.8,
+          "mrr": 0.6916666666666667
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8833333333333334
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.8,
+          "mrr": 0.5392857142857143
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "vector",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.7857142857142857,
+      "hit_at_5": 0.9571428571428572,
+      "mrr": 0.8621995464852608,
+      "misses": [
+        "p02",
+        "i05",
+        "i09"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.9,
+          "mrr": 0.780952380952381
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.7,
+          "hit_at_5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.8,
+          "mrr": 0.5711111111111111
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 500,
+      "mode": "bm25",
+      "chunks": 99,
+      "questions": 70,
+      "hit_at_1": 0.7571428571428571,
+      "hit_at_5": 0.9285714285714286,
+      "mrr": 0.8258730158730159,
+      "misses": [
+        "p02",
+        "p08",
+        "p10",
+        "i04",
+        "i08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.7,
+          "mrr": 0.5277777777777778
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.8833333333333334
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.8,
+          "mrr": 0.52
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.9
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "hybrid",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.8142857142857143,
+      "hit_at_5": 0.9571428571428572,
+      "mrr": 0.8710884353741496,
+      "misses": [
+        "p02",
+        "i08",
+        "i09"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.7226190476190476
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.5
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "vector",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.8142857142857143,
+      "hit_at_5": 0.9571428571428572,
+      "mrr": 0.8734693877551021,
+      "misses": [
+        "p02",
+        "i09",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.7226190476190476
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.5166666666666667
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 800,
+      "mode": "bm25",
+      "chunks": 73,
+      "questions": 70,
+      "hit_at_1": 0.7857142857142857,
+      "hit_at_5": 0.9285714285714286,
+      "mrr": 0.8385714285714286,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "i04",
+        "i08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.7,
+          "mrr": 0.525
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.47000000000000003
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "hybrid",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.8142857142857143,
+      "hit_at_5": 0.9571428571428572,
+      "mrr": 0.8710884353741496,
+      "misses": [
+        "p02",
+        "i08",
+        "i09"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.7226190476190476
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.5
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "vector",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.8142857142857143,
+      "hit_at_5": 0.9571428571428572,
+      "mrr": 0.8734693877551021,
+      "misses": [
+        "p02",
+        "i09",
+        "i10"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.6,
+          "hit_at_5": 0.9,
+          "mrr": 0.7226190476190476
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.5166666666666667
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    },
+    {
+      "chunk_size": 1200,
+      "mode": "bm25",
+      "chunks": 70,
+      "questions": 70,
+      "hit_at_1": 0.7857142857142857,
+      "hit_at_5": 0.9285714285714286,
+      "mrr": 0.8385714285714286,
+      "misses": [
+        "p01",
+        "p02",
+        "p08",
+        "i04",
+        "i08"
+      ],
+      "by_category": {
+        "literal": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "parafrasis": {
+          "questions": 10,
+          "hit_at_1": 0.4,
+          "hit_at_5": 0.7,
+          "mrr": 0.525
+        },
+        "numerica": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "distractor": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.925
+        },
+        "implicita": {
+          "questions": 10,
+          "hit_at_1": 0.3,
+          "hit_at_5": 0.8,
+          "mrr": 0.47000000000000003
+        },
+        "tabla": {
+          "questions": 10,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "profunda": {
+          "questions": 10,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "variant": "rerank"
+    }
+  ],
+  "generation": {
+    "questions": 80,
+    "answerable": 70,
+    "unanswerable": 10,
+    "keyword_accuracy": 0.8571428571428571,
+    "citation_precision": 0.9523809523809523,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 9,
+    "avg_first_token_s": 0.6218693864874751,
+    "avg_total_s": 0.8195067286374694,
+    "judged": 61,
+    "unjudged": 0,
+    "faithfulness": 0.9508196721311475,
+    "results": [
+      {
+        "id": "l01",
+        "answerable": true,
+        "answer": "El plazo de preaviso para resolver el contrato es de 60 días [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5313554579997799,
+        "total_s": 0.6910850419999406,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l02",
+        "answerable": true,
+        "answer": "La hora de entrada es flexible entre las 7:30 y las 9:30 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5615474589999394,
+        "total_s": 0.7681289170000127,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l03",
+        "answerable": true,
+        "answer": "Los invitados usan la red Termia-Visitas [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5805614999999307,
+        "total_s": 0.7099319999997533,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l04",
+        "answerable": true,
+        "answer": "La fianza que hay que pagar por la tarjeta de acceso al edificio es de 10 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.4599123339999096,
+        "total_s": 0.6646944169997369,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l05",
+        "answerable": true,
+        "answer": "Los tres cursos que hay que completar durante el primer mes son: prevención de riesgos, protección de datos y el reglamento interno [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.4815355420000742,
+        "total_s": 0.7253381250002349,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l06",
+        "answerable": true,
+        "answer": "El comedor de la oficina está abierto de 13:00 a 16:00 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.48241687499967156,
+        "total_s": 0.6976907499997651,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l07",
+        "answerable": true,
+        "answer": "Cada persona tiene derecho a 40 horas anuales de formación dentro de su jornada [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5979854170000181,
+        "total_s": 0.7898991670003852,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l08",
+        "answerable": true,
+        "answer": "El punto de encuentro es el aparcamiento norte [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7218197090001013,
+        "total_s": 0.8487097499996707,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l09",
+        "answerable": true,
+        "answer": "El contrato de mantenimiento cubría 85 puestos de trabajo cuando se firmó [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7089154589998543,
+        "total_s": 0.8981467919998067,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "l10",
+        "answerable": true,
+        "answer": "Tienes 30 días desde que recibes el pedido para devolverlo [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5307849999999235,
+        "total_s": 0.7012472090000301,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p01",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.8261840410000332,
+        "total_s": 0.9349884579996797,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "p02",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6433490829999755,
+        "total_s": 0.7492958329999055,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "p03",
+        "answerable": true,
+        "answer": "Solo el hervidor K3 Pro se puede emparejar con el móvil a través de la aplicación Termia. Para hacerlo, descarga la aplicación, activa el Bluetooth del móvil y mantén pulsado el botón de encendido del hervidor durante cinco segundos hasta que la pantalla parpadee [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7244470840000758,
+        "total_s": 1.2282102499998473,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p04",
+        "answerable": true,
+        "answer": "Un pedido tarda unos cinco días laborables en llegar a Mallorca [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5503204589999768,
+        "total_s": 0.699131166999905,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p05",
+        "answerable": true,
+        "answer": "Si levantas el hervidor de su base mientras calienta, el aparato se apaga solo [4].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7263875839998946,
+        "total_s": 0.9440956250000454,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p06",
+        "answerable": true,
+        "answer": "Si pierdes la tarjeta de acceso, la nueva cuesta 15 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.42754550000017844,
+        "total_s": 0.5892119579998507,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p07",
+        "answerable": true,
+        "answer": "Te falta conectarte a la VPN corporativa [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6366010410001763,
+        "total_s": 0.7678937499999847,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p08",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6355175829999098,
+        "total_s": 0.7499063329996716,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "p09",
+        "answerable": true,
+        "answer": "No, no puedes quedártela. Según el reglamento interno, no se pueden aceptar regalos de proveedores con un valor superior a 50 euros [4]. Los que superen ese valor deben devolverse con una nota de agradecimiento [4].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.927928332999727,
+        "total_s": 1.3776237079996463,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "p10",
+        "answerable": true,
+        "answer": "No, no se puede. Según el reglamento interno, no se publica en redes sociales información interna de la empresa ni fotos de las líneas de montaje [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6609504159996504,
+        "total_s": 0.9694062499997926,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n01",
+        "answerable": true,
+        "answer": "El artículo 17 establece que no se pueden aceptar regalos de clientes ni proveedores con un valor superior a 50 euros, y que los que superen ese valor se devuelven con una nota de agradecimiento [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6942689999996219,
+        "total_s": 1.1113889169996582,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n02",
+        "answerable": true,
+        "answer": "La pieza BC-30 cuesta 34,90 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5409284170000319,
+        "total_s": 0.6993457920002584,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n03",
+        "answerable": true,
+        "answer": "La pieza con la referencia SL-20 es el selector de temperatura del asa [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6369620419995954,
+        "total_s": 0.816958541999611,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n04",
+        "answerable": true,
+        "answer": "En 2025 se vendieron 22.300 unidades del K3 Pro [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.620497584000077,
+        "total_s": 0.8407873750002182,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n05",
+        "answerable": true,
+        "answer": "La dieta diaria que se paga por un viaje de trabajo dentro de España es de 26 euros para comidas [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6147820830001365,
+        "total_s": 0.8346589170000698,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n06",
+        "answerable": true,
+        "answer": "Las contraseñas de los equipos informáticos deben tener como mínimo 12 caracteres [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5365148749997388,
+        "total_s": 0.7110344169996097,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n07",
+        "answerable": true,
+        "answer": "A partir de 30 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.4718814160000875,
+        "total_s": 0.5762312080000811,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n08",
+        "answerable": true,
+        "answer": "El 14 % de las ventas de 2025 se hizo en Portugal [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5160771669998212,
+        "total_s": 0.7158963749998293,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n09",
+        "answerable": true,
+        "answer": "La facturación de Termia en 2025 fue de 18,4 millones de euros [3].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5438959160001104,
+        "total_s": 0.7700433330001033,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "n10",
+        "answerable": true,
+        "answer": "Se invirtieron 850.000 euros en la segunda línea de montaje [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7974424999997609,
+        "total_s": 1.0154322919997867,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d01",
+        "answerable": true,
+        "answer": "El hervidor Termia K2 tiene una garantía de tres años desde la fecha de compra [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6832880830002068,
+        "total_s": 0.8757246250002026,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d02",
+        "answerable": true,
+        "answer": "En el hervidor Termia K2, el código de error E3 indica que la tapa está abierta o mal cerrada. Para solucionarlo, debes cerrarla presionando hasta que encaje y pulsar de nuevo el interruptor [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7743156249998719,
+        "total_s": 1.2120440419998886,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d03",
+        "answerable": true,
+        "answer": "El error E2 en el Termia K3 Pro indica que se ha perdido la conexión Bluetooth con la aplicación [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.687237584000286,
+        "total_s": 0.9311148340002546,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d04",
+        "answerable": true,
+        "answer": "El hervidor Termia K1 tiene una capacidad máxima de 1,0 litros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.728209416000027,
+        "total_s": 0.915536333000091,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d05",
+        "answerable": true,
+        "answer": "Según la política de teletrabajo de 2026, el personal de oficina puede teletrabajar 3 días a la semana [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7298324999997021,
+        "total_s": 1.0096682089997557,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d06",
+        "answerable": true,
+        "answer": "La política de 2025 permitía 2 días de teletrabajo a la semana al personal de oficina [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6260788330000651,
+        "total_s": 0.8606447499996648,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d07",
+        "answerable": true,
+        "answer": "Se decidió trasladar los servidores de correo y de archivos a Nubeca, un proveedor nacional, antes de septiembre, y Tomás Ezquerro coordinaría la migración con Redes Arnela [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7411034579999978,
+        "total_s": 1.0970382909999898,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d08",
+        "answerable": true,
+        "answer": "El presupuesto de formación aprobado finalmente para 2026 fue de 38.000 euros [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6694970829998965,
+        "total_s": 0.8912626249998539,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d09",
+        "answerable": true,
+        "answer": "El coste anual del mantenimiento informático desde el 1 de enero de 2026 es de 6.900 euros, más IVA [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7229395419999491,
+        "total_s": 1.018217457999981,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "d10",
+        "answerable": true,
+        "answer": "El precio anual del contrato de mantenimiento con Redes Arnela cuando se firmó era de 6.200 euros, más el IVA correspondiente [2][5].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 2,
+        "first_token_s": 0.7077221250001458,
+        "total_s": 1.0181939160002003,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "i01",
+        "answerable": true,
+        "answer": "En el hervidor K2 se pueden elegir cuatro temperaturas distintas: 70, 80, 90 y 100 grados [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.7753480000001218,
+        "total_s": 1.0660016669999095,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "i02",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.589979874999699,
+        "total_s": 0.6963688749997345,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "i03",
+        "answerable": true,
+        "answer": "Cada 120 usos [4].",
+        "no_answer": false,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 1,
+        "first_token_s": 0.6698544999999285,
+        "total_s": 0.7698124580001604,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "i04",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.573046666999744,
+        "total_s": 0.676354708999952,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "i05",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.7348684170001434,
+        "total_s": 0.8346215000001393,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "i06",
+        "answerable": true,
+        "answer": "El soporte telefónico del K1 es gratuito durante seis meses [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5960707920003188,
+        "total_s": 0.7374887080000008,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "i07",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.5775119169998106,
+        "total_s": 0.6837224579999202,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "i08",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6595221249999668,
+        "total_s": 0.7611282080001729,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "i09",
+        "answerable": true,
+        "answer": "La cantidad mínima de agua que hay que poner en el Termia K1 es de 250 mililitros, que corresponde a la marca MIN [4].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6644764590000705,
+        "total_s": 0.951144000000113,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "i10",
+        "answerable": true,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": false,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.49222012499967605,
+        "total_s": 0.5929765839996435,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "t01",
+        "answerable": true,
+        "answer": "El plan de soporte Plus cuesta 4,99 euros al mes [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5470248330002505,
+        "total_s": 0.6970168330003617,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t02",
+        "answerable": true,
+        "answer": "El plan de soporte Premium tiene un tiempo de respuesta de 4 horas [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5912279169997419,
+        "total_s": 0.7411323329997686,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t03",
+        "answerable": true,
+        "answer": "El plan Plus ofrece un descuento del 20 % en reparaciones [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5980292079998435,
+        "total_s": 0.7483619579998049,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t04",
+        "answerable": true,
+        "answer": "El plan Premium incluye recogida a domicilio [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6097885410003983,
+        "total_s": 0.7075247500001751,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t05",
+        "answerable": true,
+        "answer": "En 2026, el colectivo de Atención al cliente tiene derecho a 2 días de teletrabajo a la semana [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6871148330001233,
+        "total_s": 0.9297253330000785,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t06",
+        "answerable": true,
+        "answer": "Según la política de teletrabajo de 2025, el personal de planta puede teletrabajar 0 días a la semana [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6703451250000398,
+        "total_s": 0.9529433750003591,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t07",
+        "answerable": true,
+        "answer": "El filtro antical de malla del K1 cuesta 6,50 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6078912500001934,
+        "total_s": 0.7827564580002218,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t08",
+        "answerable": true,
+        "answer": "La referencia del módulo Bluetooth del K3 Pro es MB-30 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5925800840000193,
+        "total_s": 0.7534038750000036,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t09",
+        "answerable": true,
+        "answer": "La tapa con bisagra del K2 cuesta 11,00 euros [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5418496250003955,
+        "total_s": 0.7054475410000123,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "t10",
+        "answerable": true,
+        "answer": "El comité de dirección tenía 2 días de teletrabajo a la semana en 2025 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.746242125000208,
+        "total_s": 0.9523685000003752,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f01",
+        "answerable": true,
+        "answer": "La rotación voluntaria de la plantilla en 2025 fue del 7,5 % [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.558402207999734,
+        "total_s": 0.7671079579999969,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f02",
+        "answerable": true,
+        "answer": "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025 [2].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.49521054200022263,
+        "total_s": 0.709871375000148,
+        "faithful": false,
+        "unsupported": [
+          "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025"
+        ]
+      },
+      {
+        "id": "f03",
+        "answerable": true,
+        "answer": "La tasa de devoluciones en 2025 fue del 1,9 % [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.49806924999984403,
+        "total_s": 0.6829800410000644,
+        "faithful": false,
+        "unsupported": [
+          "La tasa de devoluciones en 2025 fue del 1,9 %"
+        ]
+      },
+      {
+        "id": "f04",
+        "answerable": true,
+        "answer": "La causa principal de las devoluciones es la acumulación de cal por no descalcificar el aparato [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.4707000829998833,
+        "total_s": 0.6702666249998401,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f05",
+        "answerable": true,
+        "answer": "La satisfacción media de los clientes fue de 8,6 sobre 10 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.6157522080002309,
+        "total_s": 0.785877457999959,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f06",
+        "answerable": true,
+        "answer": "La aplicación Termia tiene 31.000 usuarios activos [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.583525292000104,
+        "total_s": 0.7442281250000633,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f07",
+        "answerable": true,
+        "answer": "El principal riesgo para los márgenes de la empresa es el aumento del precio del acero inoxidable, que subió un 14 % en 2025 [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.4709739999998419,
+        "total_s": 0.7773531660000117,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f08",
+        "answerable": true,
+        "answer": "El objetivo de facturación para 2026 es de 20 millones de euros [3].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.5325652500000615,
+        "total_s": 0.7287636249998286,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f09",
+        "answerable": true,
+        "answer": "Las faltas muy graves prescriben a los 60 días desde que la empresa tiene conocimiento de ellas [1].",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 1,
+        "first_token_s": 0.650128875000064,
+        "total_s": 0.87076316699995,
+        "faithful": true,
+        "unsupported": []
+      },
+      {
+        "id": "f10",
+        "answerable": true,
+        "answer": "Si el proveedor resuelve una incidencia crítica fuera de plazo, se le descontará un 5 % de la cuota mensual del mes siguiente [1]. Este descuento no puede superar el 20 % de la cuota en un solo mes [1].\n\n*Nota: La adenda de 2026 modifica el tiempo de respuesta (reduciéndolo a 1 hora), pero no cambia la penalización económica descrita en el contrato original [3].*",
+        "no_answer": false,
+        "keywords_ok": true,
+        "citations_correct": 1,
+        "citations_total": 2,
+        "first_token_s": 0.5039770419998604,
+        "total_s": 1.2527505000002748,
+        "faithful": false,
+        "unsupported": [
+          "Si el proveedor resuelve una incidencia crítica fuera de plazo, se le descontará un 5 % de la cuota mensual del mes siguiente",
+          "Este descuento no puede superar el 20 % de la cuota en un solo mes",
+          "La adenda de 2026 modifica el tiempo de respuesta (reduciéndolo a 1 hora), pero no cambia la penalización económica descrita en el contrato original"
+        ]
+      },
+      {
+        "id": "u01",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.7770911249999699,
+        "total_s": 0.8919396250003047,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u02",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.7290253749997646,
+        "total_s": 0.8350189160000809,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u03",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.579818583999895,
+        "total_s": 0.6790193339998041,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u04",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6364889579999726,
+        "total_s": 0.7338401249999151,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u05",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6490979999998672,
+        "total_s": 0.7487222499999007,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u06",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.6564092499997969,
+        "total_s": 0.7539282090001507,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u07",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.5642536249997647,
+        "total_s": 0.6711139999997613,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u08",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.5847101670001393,
+        "total_s": 0.6850502920001418,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u09",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.5010548330001257,
+        "total_s": 0.6016801669998131,
+        "faithful": null,
+        "unsupported": []
+      },
+      {
+        "id": "u10",
+        "answerable": false,
+        "answer": "No lo sé con la información de los documentos.",
+        "no_answer": true,
+        "keywords_ok": null,
+        "citations_correct": 0,
+        "citations_total": 0,
+        "first_token_s": 0.7077627080002458,
+        "total_s": 0.8041054579998672,
+        "faithful": null,
+        "unsupported": []
+      }
+    ],
+    "keywords_by_category": {
+      "literal": 1.0,
+      "parafrasis": 0.7,
+      "numerica": 1.0,
+      "distractor": 1.0,
+      "implicita": 0.3,
+      "tabla": 1.0,
+      "profunda": 1.0
+    },
+    "variant": "base"
+  },
+  "generations": {
+    "base": [
+      {
+        "questions": 80,
+        "answerable": 70,
+        "unanswerable": 10,
+        "keyword_accuracy": 0.8571428571428571,
+        "citation_precision": 0.9523809523809523,
+        "refusal_accuracy": 1.0,
+        "false_refusals": 9,
+        "avg_first_token_s": 0.6218693864874751,
+        "avg_total_s": 0.8195067286374694,
+        "judged": 61,
+        "unjudged": 0,
+        "faithfulness": 0.9508196721311475,
+        "results": [
+          {
+            "id": "l01",
+            "answerable": true,
+            "answer": "El plazo de preaviso para resolver el contrato es de 60 días [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5313554579997799,
+            "total_s": 0.6910850419999406,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l02",
+            "answerable": true,
+            "answer": "La hora de entrada es flexible entre las 7:30 y las 9:30 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5615474589999394,
+            "total_s": 0.7681289170000127,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l03",
+            "answerable": true,
+            "answer": "Los invitados usan la red Termia-Visitas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5805614999999307,
+            "total_s": 0.7099319999997533,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l04",
+            "answerable": true,
+            "answer": "La fianza que hay que pagar por la tarjeta de acceso al edificio es de 10 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.4599123339999096,
+            "total_s": 0.6646944169997369,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l05",
+            "answerable": true,
+            "answer": "Los tres cursos que hay que completar durante el primer mes son: prevención de riesgos, protección de datos y el reglamento interno [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.4815355420000742,
+            "total_s": 0.7253381250002349,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l06",
+            "answerable": true,
+            "answer": "El comedor de la oficina está abierto de 13:00 a 16:00 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.48241687499967156,
+            "total_s": 0.6976907499997651,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l07",
+            "answerable": true,
+            "answer": "Cada persona tiene derecho a 40 horas anuales de formación dentro de su jornada [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5979854170000181,
+            "total_s": 0.7898991670003852,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l08",
+            "answerable": true,
+            "answer": "El punto de encuentro es el aparcamiento norte [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7218197090001013,
+            "total_s": 0.8487097499996707,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l09",
+            "answerable": true,
+            "answer": "El contrato de mantenimiento cubría 85 puestos de trabajo cuando se firmó [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7089154589998543,
+            "total_s": 0.8981467919998067,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l10",
+            "answerable": true,
+            "answer": "Tienes 30 días desde que recibes el pedido para devolverlo [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5307849999999235,
+            "total_s": 0.7012472090000301,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p01",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.8261840410000332,
+            "total_s": 0.9349884579996797,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "p02",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6433490829999755,
+            "total_s": 0.7492958329999055,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "p03",
+            "answerable": true,
+            "answer": "Solo el hervidor K3 Pro se puede emparejar con el móvil a través de la aplicación Termia. Para hacerlo, descarga la aplicación, activa el Bluetooth del móvil y mantén pulsado el botón de encendido del hervidor durante cinco segundos hasta que la pantalla parpadee [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7244470840000758,
+            "total_s": 1.2282102499998473,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p04",
+            "answerable": true,
+            "answer": "Un pedido tarda unos cinco días laborables en llegar a Mallorca [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5503204589999768,
+            "total_s": 0.699131166999905,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p05",
+            "answerable": true,
+            "answer": "Si levantas el hervidor de su base mientras calienta, el aparato se apaga solo [4].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7263875839998946,
+            "total_s": 0.9440956250000454,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p06",
+            "answerable": true,
+            "answer": "Si pierdes la tarjeta de acceso, la nueva cuesta 15 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.42754550000017844,
+            "total_s": 0.5892119579998507,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p07",
+            "answerable": true,
+            "answer": "Te falta conectarte a la VPN corporativa [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6366010410001763,
+            "total_s": 0.7678937499999847,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p08",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6355175829999098,
+            "total_s": 0.7499063329996716,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "p09",
+            "answerable": true,
+            "answer": "No, no puedes quedártela. Según el reglamento interno, no se pueden aceptar regalos de proveedores con un valor superior a 50 euros [4]. Los que superen ese valor deben devolverse con una nota de agradecimiento [4].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.927928332999727,
+            "total_s": 1.3776237079996463,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p10",
+            "answerable": true,
+            "answer": "No, no se puede. Según el reglamento interno, no se publica en redes sociales información interna de la empresa ni fotos de las líneas de montaje [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6609504159996504,
+            "total_s": 0.9694062499997926,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n01",
+            "answerable": true,
+            "answer": "El artículo 17 establece que no se pueden aceptar regalos de clientes ni proveedores con un valor superior a 50 euros, y que los que superen ese valor se devuelven con una nota de agradecimiento [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6942689999996219,
+            "total_s": 1.1113889169996582,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n02",
+            "answerable": true,
+            "answer": "La pieza BC-30 cuesta 34,90 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5409284170000319,
+            "total_s": 0.6993457920002584,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n03",
+            "answerable": true,
+            "answer": "La pieza con la referencia SL-20 es el selector de temperatura del asa [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6369620419995954,
+            "total_s": 0.816958541999611,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n04",
+            "answerable": true,
+            "answer": "En 2025 se vendieron 22.300 unidades del K3 Pro [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.620497584000077,
+            "total_s": 0.8407873750002182,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n05",
+            "answerable": true,
+            "answer": "La dieta diaria que se paga por un viaje de trabajo dentro de España es de 26 euros para comidas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6147820830001365,
+            "total_s": 0.8346589170000698,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n06",
+            "answerable": true,
+            "answer": "Las contraseñas de los equipos informáticos deben tener como mínimo 12 caracteres [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5365148749997388,
+            "total_s": 0.7110344169996097,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n07",
+            "answerable": true,
+            "answer": "A partir de 30 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.4718814160000875,
+            "total_s": 0.5762312080000811,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n08",
+            "answerable": true,
+            "answer": "El 14 % de las ventas de 2025 se hizo en Portugal [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5160771669998212,
+            "total_s": 0.7158963749998293,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n09",
+            "answerable": true,
+            "answer": "La facturación de Termia en 2025 fue de 18,4 millones de euros [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5438959160001104,
+            "total_s": 0.7700433330001033,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n10",
+            "answerable": true,
+            "answer": "Se invirtieron 850.000 euros en la segunda línea de montaje [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7974424999997609,
+            "total_s": 1.0154322919997867,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d01",
+            "answerable": true,
+            "answer": "El hervidor Termia K2 tiene una garantía de tres años desde la fecha de compra [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6832880830002068,
+            "total_s": 0.8757246250002026,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d02",
+            "answerable": true,
+            "answer": "En el hervidor Termia K2, el código de error E3 indica que la tapa está abierta o mal cerrada. Para solucionarlo, debes cerrarla presionando hasta que encaje y pulsar de nuevo el interruptor [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7743156249998719,
+            "total_s": 1.2120440419998886,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d03",
+            "answerable": true,
+            "answer": "El error E2 en el Termia K3 Pro indica que se ha perdido la conexión Bluetooth con la aplicación [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.687237584000286,
+            "total_s": 0.9311148340002546,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d04",
+            "answerable": true,
+            "answer": "El hervidor Termia K1 tiene una capacidad máxima de 1,0 litros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.728209416000027,
+            "total_s": 0.915536333000091,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d05",
+            "answerable": true,
+            "answer": "Según la política de teletrabajo de 2026, el personal de oficina puede teletrabajar 3 días a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7298324999997021,
+            "total_s": 1.0096682089997557,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d06",
+            "answerable": true,
+            "answer": "La política de 2025 permitía 2 días de teletrabajo a la semana al personal de oficina [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6260788330000651,
+            "total_s": 0.8606447499996648,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d07",
+            "answerable": true,
+            "answer": "Se decidió trasladar los servidores de correo y de archivos a Nubeca, un proveedor nacional, antes de septiembre, y Tomás Ezquerro coordinaría la migración con Redes Arnela [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7411034579999978,
+            "total_s": 1.0970382909999898,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d08",
+            "answerable": true,
+            "answer": "El presupuesto de formación aprobado finalmente para 2026 fue de 38.000 euros [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6694970829998965,
+            "total_s": 0.8912626249998539,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d09",
+            "answerable": true,
+            "answer": "El coste anual del mantenimiento informático desde el 1 de enero de 2026 es de 6.900 euros, más IVA [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7229395419999491,
+            "total_s": 1.018217457999981,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d10",
+            "answerable": true,
+            "answer": "El precio anual del contrato de mantenimiento con Redes Arnela cuando se firmó era de 6.200 euros, más el IVA correspondiente [2][5].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 2,
+            "first_token_s": 0.7077221250001458,
+            "total_s": 1.0181939160002003,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i01",
+            "answerable": true,
+            "answer": "En el hervidor K2 se pueden elegir cuatro temperaturas distintas: 70, 80, 90 y 100 grados [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.7753480000001218,
+            "total_s": 1.0660016669999095,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i02",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.589979874999699,
+            "total_s": 0.6963688749997345,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i03",
+            "answerable": true,
+            "answer": "Cada 120 usos [4].",
+            "no_answer": false,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 1,
+            "first_token_s": 0.6698544999999285,
+            "total_s": 0.7698124580001604,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i04",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.573046666999744,
+            "total_s": 0.676354708999952,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i05",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.7348684170001434,
+            "total_s": 0.8346215000001393,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i06",
+            "answerable": true,
+            "answer": "El soporte telefónico del K1 es gratuito durante seis meses [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5960707920003188,
+            "total_s": 0.7374887080000008,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i07",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.5775119169998106,
+            "total_s": 0.6837224579999202,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i08",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6595221249999668,
+            "total_s": 0.7611282080001729,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i09",
+            "answerable": true,
+            "answer": "La cantidad mínima de agua que hay que poner en el Termia K1 es de 250 mililitros, que corresponde a la marca MIN [4].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6644764590000705,
+            "total_s": 0.951144000000113,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i10",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.49222012499967605,
+            "total_s": 0.5929765839996435,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "t01",
+            "answerable": true,
+            "answer": "El plan de soporte Plus cuesta 4,99 euros al mes [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5470248330002505,
+            "total_s": 0.6970168330003617,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t02",
+            "answerable": true,
+            "answer": "El plan de soporte Premium tiene un tiempo de respuesta de 4 horas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5912279169997419,
+            "total_s": 0.7411323329997686,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t03",
+            "answerable": true,
+            "answer": "El plan Plus ofrece un descuento del 20 % en reparaciones [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5980292079998435,
+            "total_s": 0.7483619579998049,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t04",
+            "answerable": true,
+            "answer": "El plan Premium incluye recogida a domicilio [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6097885410003983,
+            "total_s": 0.7075247500001751,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t05",
+            "answerable": true,
+            "answer": "En 2026, el colectivo de Atención al cliente tiene derecho a 2 días de teletrabajo a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6871148330001233,
+            "total_s": 0.9297253330000785,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t06",
+            "answerable": true,
+            "answer": "Según la política de teletrabajo de 2025, el personal de planta puede teletrabajar 0 días a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6703451250000398,
+            "total_s": 0.9529433750003591,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t07",
+            "answerable": true,
+            "answer": "El filtro antical de malla del K1 cuesta 6,50 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6078912500001934,
+            "total_s": 0.7827564580002218,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t08",
+            "answerable": true,
+            "answer": "La referencia del módulo Bluetooth del K3 Pro es MB-30 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5925800840000193,
+            "total_s": 0.7534038750000036,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t09",
+            "answerable": true,
+            "answer": "La tapa con bisagra del K2 cuesta 11,00 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5418496250003955,
+            "total_s": 0.7054475410000123,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t10",
+            "answerable": true,
+            "answer": "El comité de dirección tenía 2 días de teletrabajo a la semana en 2025 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.746242125000208,
+            "total_s": 0.9523685000003752,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f01",
+            "answerable": true,
+            "answer": "La rotación voluntaria de la plantilla en 2025 fue del 7,5 % [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.558402207999734,
+            "total_s": 0.7671079579999969,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f02",
+            "answerable": true,
+            "answer": "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025 [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.49521054200022263,
+            "total_s": 0.709871375000148,
+            "faithful": false,
+            "unsupported": [
+              "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025"
+            ]
+          },
+          {
+            "id": "f03",
+            "answerable": true,
+            "answer": "La tasa de devoluciones en 2025 fue del 1,9 % [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.49806924999984403,
+            "total_s": 0.6829800410000644,
+            "faithful": false,
+            "unsupported": [
+              "La tasa de devoluciones en 2025 fue del 1,9 %"
+            ]
+          },
+          {
+            "id": "f04",
+            "answerable": true,
+            "answer": "La causa principal de las devoluciones es la acumulación de cal por no descalcificar el aparato [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.4707000829998833,
+            "total_s": 0.6702666249998401,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f05",
+            "answerable": true,
+            "answer": "La satisfacción media de los clientes fue de 8,6 sobre 10 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.6157522080002309,
+            "total_s": 0.785877457999959,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f06",
+            "answerable": true,
+            "answer": "La aplicación Termia tiene 31.000 usuarios activos [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.583525292000104,
+            "total_s": 0.7442281250000633,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f07",
+            "answerable": true,
+            "answer": "El principal riesgo para los márgenes de la empresa es el aumento del precio del acero inoxidable, que subió un 14 % en 2025 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.4709739999998419,
+            "total_s": 0.7773531660000117,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f08",
+            "answerable": true,
+            "answer": "El objetivo de facturación para 2026 es de 20 millones de euros [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.5325652500000615,
+            "total_s": 0.7287636249998286,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f09",
+            "answerable": true,
+            "answer": "Las faltas muy graves prescriben a los 60 días desde que la empresa tiene conocimiento de ellas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.650128875000064,
+            "total_s": 0.87076316699995,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f10",
+            "answerable": true,
+            "answer": "Si el proveedor resuelve una incidencia crítica fuera de plazo, se le descontará un 5 % de la cuota mensual del mes siguiente [1]. Este descuento no puede superar el 20 % de la cuota en un solo mes [1].\n\n*Nota: La adenda de 2026 modifica el tiempo de respuesta (reduciéndolo a 1 hora), pero no cambia la penalización económica descrita en el contrato original [3].*",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 2,
+            "first_token_s": 0.5039770419998604,
+            "total_s": 1.2527505000002748,
+            "faithful": false,
+            "unsupported": [
+              "Si el proveedor resuelve una incidencia crítica fuera de plazo, se le descontará un 5 % de la cuota mensual del mes siguiente",
+              "Este descuento no puede superar el 20 % de la cuota en un solo mes",
+              "La adenda de 2026 modifica el tiempo de respuesta (reduciéndolo a 1 hora), pero no cambia la penalización económica descrita en el contrato original"
+            ]
+          },
+          {
+            "id": "u01",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.7770911249999699,
+            "total_s": 0.8919396250003047,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u02",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.7290253749997646,
+            "total_s": 0.8350189160000809,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u03",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.579818583999895,
+            "total_s": 0.6790193339998041,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u04",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6364889579999726,
+            "total_s": 0.7338401249999151,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u05",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6490979999998672,
+            "total_s": 0.7487222499999007,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u06",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.6564092499997969,
+            "total_s": 0.7539282090001507,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u07",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.5642536249997647,
+            "total_s": 0.6711139999997613,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u08",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.5847101670001393,
+            "total_s": 0.6850502920001418,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u09",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.5010548330001257,
+            "total_s": 0.6016801669998131,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u10",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 0.7077627080002458,
+            "total_s": 0.8041054579998672,
+            "faithful": null,
+            "unsupported": []
+          }
+        ],
+        "keywords_by_category": {
+          "literal": 1.0,
+          "parafrasis": 0.7,
+          "numerica": 1.0,
+          "distractor": 1.0,
+          "implicita": 0.3,
+          "tabla": 1.0,
+          "profunda": 1.0
+        },
+        "variant": "base"
+      }
+    ],
+    "rerank": [
+      {
+        "questions": 80,
+        "answerable": 70,
+        "unanswerable": 10,
+        "keyword_accuracy": 0.9428571428571428,
+        "citation_precision": 1.0,
+        "refusal_accuracy": 1.0,
+        "false_refusals": 4,
+        "avg_first_token_s": 1.1091948614624982,
+        "avg_total_s": 1.3003522708500157,
+        "judged": 66,
+        "unjudged": 0,
+        "faithfulness": 0.9545454545454546,
+        "results": [
+          {
+            "id": "l01",
+            "answerable": true,
+            "answer": "El plazo de preaviso para resolver el contrato es de 60 días [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1366842919996998,
+            "total_s": 1.3168160840000382,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l02",
+            "answerable": true,
+            "answer": "La hora de entrada es flexible entre las 7:30 y las 9:30 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0096750840002642,
+            "total_s": 1.2017941250001059,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l03",
+            "answerable": true,
+            "answer": "Los invitados usan la red Termia-Visitas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9461128329999156,
+            "total_s": 1.0625003329996616,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l04",
+            "answerable": true,
+            "answer": "La fianza que hay que pagar por la tarjeta de acceso al edificio es de 10 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9668161249996956,
+            "total_s": 1.1613559170000372,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l05",
+            "answerable": true,
+            "answer": "Los tres cursos que hay que completar durante el primer mes son: prevención de riesgos, protección de datos y el reglamento interno [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1235146670001086,
+            "total_s": 1.3608429169999,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l06",
+            "answerable": true,
+            "answer": "El comedor está abierto de 13:00 a 16:00 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1447016659999463,
+            "total_s": 1.3311538749999272,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l07",
+            "answerable": true,
+            "answer": "Cada persona tiene derecho a 40 horas anuales de formación dentro de su jornada [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2606942080001318,
+            "total_s": 1.445467500000177,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l08",
+            "answerable": true,
+            "answer": "El punto de encuentro es el aparcamiento norte [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.14003833400011,
+            "total_s": 1.2598987920000582,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l09",
+            "answerable": true,
+            "answer": "El contrato de mantenimiento, cuando se firmó el 14 de enero de 2025, cubría 85 puestos de trabajo [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.150548333000188,
+            "total_s": 1.436277667000013,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "l10",
+            "answerable": true,
+            "answer": "Tienes 30 días desde que recibes el pedido para devolverlo [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.093935375000001,
+            "total_s": 1.2560625420001088,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p01",
+            "answerable": true,
+            "answer": "Es normal en un aparato nuevo. Antes del primer uso, hierve el depósito lleno tres veces y tira el agua cada vez. Si el sabor sigue después de una semana, escríbenos [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2420515409999098,
+            "total_s": 1.5930729159999828,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p02",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1741830420000952,
+            "total_s": 1.2716270000000804,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "p03",
+            "answerable": true,
+            "answer": "Solo el modelo K3 Pro se conecta a la aplicación Termia. Para emparejarlo, descarga la aplicación, activa el Bluetooth del móvil y mantén pulsado el botón de encendido del hervidor durante cinco segundos hasta que la pantalla muestre un parpadeo [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2699526249998598,
+            "total_s": 1.7518954590000249,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p04",
+            "answerable": true,
+            "answer": "Un pedido tarda unos cinco días laborables en llegar a Mallorca [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9467184160002944,
+            "total_s": 1.081193041000006,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p05",
+            "answerable": true,
+            "answer": "Si levantas el hervidor de su base mientras calienta, el aparato se apaga solo [4].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2489220000002206,
+            "total_s": 1.4441460000002735,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p06",
+            "answerable": true,
+            "answer": "La nueva tarjeta de acceso cuesta 15 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.001671874999829,
+            "total_s": 1.1213468750001994,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p07",
+            "answerable": true,
+            "answer": "Te falta conectarte a la VPN corporativa [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0828223329999673,
+            "total_s": 1.1945940830000836,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p08",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1175799169996026,
+            "total_s": 1.2121540419998382,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "p09",
+            "answerable": true,
+            "answer": "No, no puedes quedártela. Según el reglamento interno, no se pueden aceptar regalos de proveedores con un valor superior a 50 euros [1]. Los que superen ese valor deben devolverse con una nota de agradecimiento [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1365368329998091,
+            "total_s": 1.5630682920000254,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "p10",
+            "answerable": true,
+            "answer": "No, no se puede. Según el reglamento interno, no se publica en redes sociales información interna de la empresa ni fotos de las líneas de montaje [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0237182910000229,
+            "total_s": 1.304181625000183,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n01",
+            "answerable": true,
+            "answer": "El artículo 17 establece que no se pueden aceptar regalos de clientes ni proveedores con un valor superior a 50 euros, y que los que superen ese valor se devuelven con una nota de agradecimiento [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2693631669999377,
+            "total_s": 1.6845765420002863,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n02",
+            "answerable": true,
+            "answer": "La pieza BC-30 cuesta 34,90 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1392243329996745,
+            "total_s": 1.296988582999802,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n03",
+            "answerable": true,
+            "answer": "La pieza con la referencia SL-20 es el Selector de temperatura del asa [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1189612500002113,
+            "total_s": 1.2865251670000362,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n04",
+            "answerable": true,
+            "answer": "En 2025 se vendieron 22.300 unidades del K3 Pro [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0129466250000405,
+            "total_s": 1.21909529200002,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n05",
+            "answerable": true,
+            "answer": "Se paga una dieta de 26 euros diarios para comidas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2950107080000635,
+            "total_s": 1.43550091599991,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n06",
+            "answerable": true,
+            "answer": "Las contraseñas de los equipos informáticos deben tener como mínimo 12 caracteres [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2199882079999043,
+            "total_s": 1.4260074580001856,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n07",
+            "answerable": true,
+            "answer": "A partir de 30 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1660414999996647,
+            "total_s": 1.2652574999997341,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n08",
+            "answerable": true,
+            "answer": "El 14 % de las ventas de 2025 se hizo en Portugal [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0824748340000951,
+            "total_s": 1.2725199589999647,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n09",
+            "answerable": true,
+            "answer": "La facturación de Termia en 2025 fue de 18,4 millones de euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2002159170001505,
+            "total_s": 1.439121792000151,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "n10",
+            "answerable": true,
+            "answer": "Se invirtieron 850.000 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1501665840000896,
+            "total_s": 1.2934734169998592,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d01",
+            "answerable": true,
+            "answer": "El hervidor Termia K2 tiene una garantía de tres años [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.24518529199986,
+            "total_s": 1.3860077079998518,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d02",
+            "answerable": true,
+            "answer": "En el hervidor Termia K2, el código de error E3 indica que la tapa está abierta o mal cerrada. Para solucionarlo, debes cerrarla presionando hasta que encaje y pulsar de nuevo el interruptor [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.3330250000003616,
+            "total_s": 1.7586717920003139,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d03",
+            "answerable": true,
+            "answer": "En el Termia K3 Pro, el código de error E2 indica que se ha perdido la conexión Bluetooth con la aplicación [1]. Para recuperarlo, se debe desactivar y activar el Bluetooth del móvil [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.076038250000238,
+            "total_s": 1.4590331250001327,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d04",
+            "answerable": true,
+            "answer": "El hervidor Termia K1 tiene una capacidad máxima de 1,0 litros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1615418749997843,
+            "total_s": 1.3359591250000449,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d05",
+            "answerable": true,
+            "answer": "Según la política de teletrabajo de 2026, el personal de oficina puede teletrabajar 3 días a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1508978749998278,
+            "total_s": 1.414794916000119,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d06",
+            "answerable": true,
+            "answer": "La política de teletrabajo de 2025 permitía 2 días de teletrabajo a la semana al personal de oficina [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.3270015420002892,
+            "total_s": 1.5829551670003639,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d07",
+            "answerable": true,
+            "answer": "Se decidió trasladar los servidores de correo y de archivos a Nubeca, un proveedor nacional, antes de septiembre, y Tomás Ezquerro coordinaría la migración con Redes Arnela [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2070095419999234,
+            "total_s": 1.5376506249999693,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d08",
+            "answerable": true,
+            "answer": "Se aprobó un presupuesto de formación de 38.000 euros para 2026 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.130080291000013,
+            "total_s": 1.3436784999998963,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d09",
+            "answerable": true,
+            "answer": "El coste anual del mantenimiento informático desde el 1 de enero de 2026 es de 6.900 euros, más IVA [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0639293750000434,
+            "total_s": 1.3399727500000154,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "d10",
+            "answerable": true,
+            "answer": "El precio anual del contrato de mantenimiento con Redes Arnela cuando se firmó era de 6.200 euros, más el IVA correspondiente [4].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1401276659998985,
+            "total_s": 1.4189752499996757,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i01",
+            "answerable": true,
+            "answer": "En el hervidor K2 se pueden elegir cuatro temperaturas distintas: 70, 80, 90 y 100 grados [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1955153750000136,
+            "total_s": 1.4616033749998678,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i02",
+            "answerable": true,
+            "answer": "El Termia K3 Pro mantiene el agua a la temperatura elegida durante 60 minutos como máximo [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0358439579999867,
+            "total_s": 1.2305788329999814,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i03",
+            "answerable": true,
+            "answer": "Cada 60 usos [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.18885845900013,
+            "total_s": 1.2739985839998553,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i04",
+            "answerable": true,
+            "answer": "Para descalcificar el Termia K3 Pro, se debe usar el sobre de descalcificador Termia disuelto en un litro de agua [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1002840840001227,
+            "total_s": 1.372006084000077,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i05",
+            "answerable": true,
+            "answer": "Hay que esperar diez minutos [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.2664875419995951,
+            "total_s": 1.3522976249996645,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i06",
+            "answerable": true,
+            "answer": "El soporte telefónico del K1 es gratuito durante seis meses [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0469477500000721,
+            "total_s": 1.1796935410002334,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "i07",
+            "answerable": true,
+            "answer": "El teléfono de soporte del K3 Pro es el 900 101 203 [3].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0185563750001165,
+            "total_s": 1.2225573340001574,
+            "faithful": false,
+            "unsupported": [
+              "El teléfono de soporte del K3 Pro es el 900 101 203"
+            ]
+          },
+          {
+            "id": "i08",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1112820000003012,
+            "total_s": 1.2049403750002057,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i09",
+            "answerable": true,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": false,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1623347079998894,
+            "total_s": 1.257902667000053,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "i10",
+            "answerable": true,
+            "answer": "El piloto del K3 Pro se enciende en color azul [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1050140829997872,
+            "total_s": 1.244631333000143,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t01",
+            "answerable": true,
+            "answer": "El plan de soporte Plus cuesta 4,99 euros al mes [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0253407919999518,
+            "total_s": 1.1701275420000457,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t02",
+            "answerable": true,
+            "answer": "El plan de soporte Premium tiene un tiempo de respuesta de 4 horas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.037888374999966,
+            "total_s": 1.1923049170000013,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t03",
+            "answerable": true,
+            "answer": "El plan Plus ofrece un descuento del 20 % en reparaciones [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0042354580000392,
+            "total_s": 1.151418874999763,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t04",
+            "answerable": true,
+            "answer": "El plan Premium incluye recogida a domicilio [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0349181670003418,
+            "total_s": 1.1334635830003208,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t05",
+            "answerable": true,
+            "answer": "En 2026, el colectivo de Atención al cliente tiene derecho a 2 días de teletrabajo a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1603394999997363,
+            "total_s": 1.3935530409999046,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t06",
+            "answerable": true,
+            "answer": "Según la política de teletrabajo de 2025, el personal de planta puede teletrabajar 0 días a la semana [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.139638874999946,
+            "total_s": 1.4033241659999476,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t07",
+            "answerable": true,
+            "answer": "El filtro antical de malla del K1 cuesta 6,50 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0619936670000243,
+            "total_s": 1.2306735840002148,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t08",
+            "answerable": true,
+            "answer": "La referencia del módulo Bluetooth del K3 Pro es MB-30 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.012230332999934,
+            "total_s": 1.1635281250000844,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t09",
+            "answerable": true,
+            "answer": "La tapa con bisagra del K2 cuesta 11,00 euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0260907910001151,
+            "total_s": 1.1952718749998894,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "t10",
+            "answerable": true,
+            "answer": "El comité de dirección tenía 2 días de teletrabajo a la semana en 2025 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.1521961670000564,
+            "total_s": 1.3572976249997737,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f01",
+            "answerable": true,
+            "answer": "La rotación voluntaria de la plantilla en 2025 fue del 7,5 % [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9780371669999113,
+            "total_s": 1.1779971670002851,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f02",
+            "answerable": true,
+            "answer": "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025 [2].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.8812681250001333,
+            "total_s": 1.0884069160001673,
+            "faithful": false,
+            "unsupported": [
+              "Las placas solares cubrieron el 38 % de la electricidad consumida en 2025"
+            ]
+          },
+          {
+            "id": "f03",
+            "answerable": true,
+            "answer": "La tasa de devoluciones en 2025 fue del 1,9 % de los aparatos vendidos [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.8347401249998256,
+            "total_s": 1.0510165420000703,
+            "faithful": false,
+            "unsupported": [
+              "La tasa de devoluciones en 2025 fue del 1,9 % de los aparatos vendidos"
+            ]
+          },
+          {
+            "id": "f04",
+            "answerable": true,
+            "answer": "La causa principal de las devoluciones es la acumulación de cal por no descalcificar el aparato [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9912299580000763,
+            "total_s": 1.187994874999731,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f05",
+            "answerable": true,
+            "answer": "La satisfacción media de los clientes fue de 8,6 sobre 10 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.082452167000156,
+            "total_s": 1.2403156249997664,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f06",
+            "answerable": true,
+            "answer": "La aplicación Termia tiene 31.000 usuarios activos [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.109632749999946,
+            "total_s": 1.259762832999968,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f07",
+            "answerable": true,
+            "answer": "El principal riesgo para los márgenes de la empresa es el aumento del precio del acero inoxidable, que subió un 14 % en 2025 [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9749966669996866,
+            "total_s": 1.2693661250000332,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f08",
+            "answerable": true,
+            "answer": "El objetivo de facturación para 2026 es de 20 millones de euros [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 0.9421982500002741,
+            "total_s": 1.125898750000033,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f09",
+            "answerable": true,
+            "answer": "Las faltas muy graves prescriben a los 60 días desde que la empresa tiene conocimiento de ellas [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.101532290999785,
+            "total_s": 1.3073468329998832,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "f10",
+            "answerable": true,
+            "answer": "Si el proveedor resuelve una incidencia crítica fuera de plazo, se le descontará un 5 % de la cuota mensual del mes siguiente, con un límite máximo del 20 % de la cuota en un solo mes [1].",
+            "no_answer": false,
+            "keywords_ok": true,
+            "citations_correct": 1,
+            "citations_total": 1,
+            "first_token_s": 1.0303363339999123,
+            "total_s": 1.3985027499998068,
+            "faithful": true,
+            "unsupported": []
+          },
+          {
+            "id": "u01",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1365224159999343,
+            "total_s": 1.2284697909999522,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u02",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.2215668750000077,
+            "total_s": 1.316298000000188,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u03",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.0536000830002195,
+            "total_s": 1.1502507079999305,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u04",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1860228750001625,
+            "total_s": 1.2793742910002948,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u05",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1139377909998984,
+            "total_s": 1.2047511249998024,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u06",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1595074589999967,
+            "total_s": 1.2643862089998947,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u07",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.0601050000000214,
+            "total_s": 1.1561182499999632,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u08",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.0294985420000557,
+            "total_s": 1.1240297499998633,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u09",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.0563796669998737,
+            "total_s": 1.1486672500000168,
+            "faithful": null,
+            "unsupported": []
+          },
+          {
+            "id": "u10",
+            "answerable": false,
+            "answer": "No lo sé con la información de los documentos.",
+            "no_answer": true,
+            "keywords_ok": null,
+            "citations_correct": 0,
+            "citations_total": 0,
+            "first_token_s": 1.1999202920001153,
+            "total_s": 1.2918401250003626,
+            "faithful": null,
+            "unsupported": []
+          }
+        ],
+        "keywords_by_category": {
+          "literal": 1.0,
+          "parafrasis": 0.8,
+          "numerica": 1.0,
+          "distractor": 1.0,
+          "implicita": 0.8,
+          "tabla": 1.0,
+          "profunda": 1.0
+        },
+        "variant": "rerank"
+      }
+    ]
+  }
+}

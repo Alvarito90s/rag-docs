@@ -1,0 +1,9 @@
+{% macro icon(name, cls="") -%}
+<svg class="icon{% if cls %} {{ cls }}{% endif %}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro filetype(source) -%}
+{%- if source.startswith("web/") %}{% set kind = "web" %}
+{%- else %}{% set kind = source.rsplit(".", 1)[-1] | lower if "." in source else "txt" %}{% endif -%}
+<span class="ft ft-{{ kind }}" aria-hidden="true">{% if kind == "web" %}{{ icon("globe") }}{% else %}{{ kind }}{% endif %}</span>
+{%- endmacro %}

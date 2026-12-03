@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}No encontrado · DocuChat Local{% endblock %}
+{% block body_class %}page-404{% endblock %}
+{% block content %}
+<section class="not-found">
+  {{ icon("inspect", "empty-icon") }}
+  <p class="not-found-code tabular">404</p>
+  <h1>{{ detail }}</h1>
+  <p class="meta">La dirección <code>{{ path }}</code> no lleva a nada en este equipo. Si es un documento, puede que aún no esté indexado o que se haya movido de la carpeta.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/">Volver a Preguntar</a>
+    <a class="btn btn-secondary" href="/documents">Ver Documentos</a>
+  </div>
+</section>
+{% endblock %}

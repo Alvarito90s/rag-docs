@@ -23,11 +23,19 @@ from docuchat.evaluation.metrics import (
 )
 from docuchat.generation.answer import Answerer
 from docuchat.generation.citations import is_no_answer
+from docuchat.generation.condense import Turn
 from docuchat.index.embeddings import Embedder
 from docuchat.index.indexer import build_indexer, reset_index
 from docuchat.retrieval.searcher import Searcher, SearchMode
 
 SEARCH_DEPTH = 10
+
+Rewrite = Callable[[str, Sequence[Turn]], str]  # (pregunta, historial) -> pregunta autónoma
+
+
+def turns_of(q: EvalQuestion) -> list[Turn]:
+    """El historial de la pregunta como turnos del Answerer."""
+    return [Turn(t.question, t.answer) for t in q.history]
 
 
 @dataclass(frozen=True)
@@ -112,7 +120,7 @@ def evaluate_generation(
             if first_token_time is None:
                 first_token_time = clock()
 
-        answer = answerer.ask(q.question, on_token=_on_token)
+        answer = answerer.ask(q.question, on_token=_on_token, history=turns_of(q))
         end = clock()
 
         no = is_no_answer(answer.text)
@@ -230,6 +238,7 @@ def evaluate_retrieval(
     *,
     chunk_size: int,
     chunks: int,
+    rewrite: Rewrite | None = None,
 ) -> RetrievalReport:
     """Hit@1, Hit@5 y MRR@10 de las preguntas con respuesta."""
     answerable_q = [q for q in questions if q.answerable]
@@ -239,7 +248,8 @@ def evaluate_retrieval(
     for q in answerable_q:
         assert q.expected_doc is not None
         assert q.expected_page is not None
-        retrieved = searcher.search(q.question, SEARCH_DEPTH, mode)
+        query = rewrite(q.question, turns_of(q)) if rewrite and q.history else q.question
+        retrieved = searcher.search(query, SEARCH_DEPTH, mode)
         rank = first_hit_rank(retrieved, q.expected_doc, q.expected_page)
         ranks.append(rank)
         if rank is None or rank > 5:

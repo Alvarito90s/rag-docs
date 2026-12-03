@@ -11,6 +11,7 @@ from pathlib import Path
 from openai import OpenAIError
 
 from docuchat.config import Settings, get_settings
+from docuchat.evaluation.conversation import make_rewriter
 from docuchat.evaluation.dataset import EvalQuestion, load_questions
 from docuchat.evaluation.judge import Judge
 from docuchat.evaluation.report import render_results
@@ -55,6 +56,7 @@ def run_variant(
     """Indexa, evalúa recuperación y generación con una variante."""
     settings = variant_settings(base, variant)
     reports: list[RetrievalReport] = []
+    rewrite = make_rewriter(settings, questions, chat)  # None sin conversación
 
     if runs < 1:
         raise ValueError("runs debe ser al menos 1")
@@ -67,7 +69,9 @@ def run_variant(
         searcher = build_searcher(s, embedder=embedder)
         for mode in modes:
             print(f"[{variant}]   Evaluando modo {mode.value}...")
-            report = evaluate_retrieval(searcher, questions, mode, chunk_size=cs, chunks=chunks)
+            report = evaluate_retrieval(
+                searcher, questions, mode, chunk_size=cs, chunks=chunks, rewrite=rewrite
+            )
             reports.append(dataclasses.replace(report, variant=variant))
 
     generations: list[GenerationReport] = []

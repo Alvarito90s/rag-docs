@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ source }} · Texto indexado · DocuChat Local{% endblock %}
+{% block content %}
+<p class="meta"><a href="/documents">← Documentos</a></p>
+<h1 class="doc-title">{{ source }}</h1>
+<p class="meta">{{ chunks | length }} fragmentos indexados · <a href="{{ url }}" target="_blank" rel="noopener">abrir el documento</a></p>
+<p class="meta">Es el texto exacto que ve la búsqueda. Si una respuesta no encuentra algo que está en el documento, compruébalo aquí.</p>
+{% for c in chunks %}
+<article class="chunk" id="p{{ c.page }}-c{{ c.position }}">
+  <h2 class="chunk-head">p. {{ c.page }} · fragmento {{ c.position + 1 }}{% if c.heading %} · {{ c.heading }}{% endif %}</h2>
+  {% if c.context %}<p class="evidence-context">Contexto: {{ c.context }}</p>{% endif %}
+  <div class="evidence-text">{{ c.text }}</div>
+</article>
+{% endfor %}
+{% endblock %}

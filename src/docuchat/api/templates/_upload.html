@@ -1,0 +1,8 @@
+{% from "_macros.html" import icon %}
+<div id="upload-result" class="upload-result">
+{% if saved %}<p class="callout callout-ok">{{ icon("success") }}<span>Subidos: {{ saved | join(", ") }}.</span></p>{% endif %}
+{% for s in skipped %}<p class="callout callout-error">{{ icon("error") }}<span>{{ s.name or "(sin nombre)" }}: {{ s.reason }}.</span></p>
+{% endfor %}
+{% if message %}<p class="callout callout-warn">{{ icon("alert") }}<span>{{ message }}.</span></p>{% endif %}
+{% if job %}<div hx-get="/ui/ingest/{{ job.id }}" hx-trigger="load" hx-target="#job" hx-swap="outerHTML"></div>{% endif %}
+</div>

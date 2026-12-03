@@ -18,6 +18,10 @@ class DocType(StrEnum):
     DOCX = "docx"
     MD = "md"
     TXT = "txt"
+    PPTX = "pptx"
+    XLSX = "xlsx"
+    CSV = "csv"
+    EML = "eml"
 
 
 class Chunk(BaseModel):

@@ -109,10 +109,10 @@ def test_doc_type_str_enum() -> None:
     assert doc.doc_type == DocType.MD
     with pytest.raises(ValidationError):
         Document(
-            source="a.pptx",
-            path=Path("/tmp/a.pptx"),
+            source="a.odp",
+            path=Path("/tmp/a.odp"),
             sha256=SHA,
-            doc_type="pptx",
+            doc_type="odp",
             pages=(),
         )
 
